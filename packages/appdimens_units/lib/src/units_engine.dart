@@ -69,26 +69,38 @@ abstract final class DimenPhysicalUnits {
       toDpFromInch(inches, scope: scope, xdpi: xdpi) *
       scope.dimenMetrics.density;
 
-  /// Sp variants (divide by the font scale so rendering restores the size).
-  static double toSpFromMm(num mm, {required AppDimensContextLike scope}) {
+  /// EN: Millimeters → sp. Divided by the font scale, so the text keeps its
+  /// physical size once the system scales it.
+  /// PT: Milímetros → sp. Dividido pela escala de fonte, para o texto manter o
+  /// tamanho físico depois que o sistema o escala.
+  static double toSpFromMm(num mm,
+          {required AppDimensContextLike scope, double? xdpi}) =>
+      _dpToSp(toDpFromMm(mm, scope: scope, xdpi: xdpi), scope);
+
+  /// Centimeters → sp (see [toSpFromMm]).
+  static double toSpFromCm(num cm,
+          {required AppDimensContextLike scope, double? xdpi}) =>
+      _dpToSp(toDpFromCm(cm, scope: scope, xdpi: xdpi), scope);
+
+  /// Inches → sp (see [toSpFromMm]).
+  static double toSpFromInch(num inches,
+          {required AppDimensContextLike scope, double? xdpi}) =>
+      _dpToSp(toDpFromInch(inches, scope: scope, xdpi: xdpi), scope);
+
+  static double _dpToSp(double dp, AppDimensContextLike scope) {
     final fs = scope.dimenMetrics.fontScale;
-    final px = toPxFromMm(mm, scope: scope);
-    return fs > 0 ? px / fs : px;
+    return fs > 0 ? dp / fs : dp;
   }
 
-  /// Radius from a diameter expressed in [unitType].
+  /// Radius in dp from a diameter expressed in [unitType]: `dp / 2`.
   static double radiusFromDiameter(num diameter, UnitType unitType,
-      {required AppDimensContextLike scope}) {
-    return _diameterToDp(diameter.toDouble(), unitType, scope) / 2.0;
-  }
+          {required AppDimensContextLike scope, double? xdpi}) =>
+      _toDp(diameter.toDouble(), unitType, scope, xdpi) / 2.0;
 
-  /// Radius from a circumference expressed in [unitType].
+  /// Radius in dp from a circumference expressed in [unitType]: `dp / (2π)`.
   static double radiusFromCircumference(num circumference, UnitType unitType,
-      {required AppDimensContextLike scope}) {
-    final dp = _diameterToDp(circumference.toDouble(), unitType, scope) /
-        (2.0 * math.pi);
-    return dp / 2.0;
-  }
+          {required AppDimensContextLike scope, double? xdpi}) =>
+      _toDp(circumference.toDouble(), unitType, scope, xdpi) / (2.0 * math.pi);
 
   // ── Pure converters (no screen involvement) ─────────────────────────────
 
@@ -103,15 +115,15 @@ abstract final class DimenPhysicalUnits {
   static double inchToCm(num inch) =>
       inch.toDouble() * PhysicalUnitConstants.cmPerInch;
 
-  static double _diameterToDp(
-      double v, UnitType unitType, AppDimensContextLike scope) {
+  static double _toDp(double v, UnitType unitType, AppDimensContextLike scope,
+      double? xdpi) {
     switch (unitType) {
       case UnitType.inch:
-        return toDpFromInch(v, scope: scope);
+        return toDpFromInch(v, scope: scope, xdpi: xdpi);
       case UnitType.cm:
-        return toDpFromCm(v, scope: scope);
+        return toDpFromCm(v, scope: scope, xdpi: xdpi);
       case UnitType.mm:
-        return toDpFromMm(v, scope: scope);
+        return toDpFromMm(v, scope: scope, xdpi: xdpi);
       case UnitType.sp:
         return v * scope.dimenMetrics.fontScale;
       case UnitType.dp:

@@ -63,6 +63,23 @@ void main() {
           closeTo(m.perimeterScale, 1e-6));
     });
 
+    test('wrong JSON types are a FormatException, never a TypeError', () {
+      for (final bad in [
+        '{"id":"s","rules":{}}',
+        '{"id":"s","rules":"x"}',
+        '{"id":"s","rules":[{"name":1,"set":{}}]}',
+        '{"id":"s","rules":[{"when":{"device":[1]},"set":{}}]}',
+        '{"id":"s","extends":1}',
+        '{"id":"s","curve":{"type":"breakpoints","points":[1]}}',
+        '{"default":1,"strategies":[{"id":"s"}]}',
+        '{"version":"1","strategies":[{"id":"s"}]}',
+      ]) {
+        expect(() => ScalingStrategies.loadJson(bad), throwsFormatException,
+            reason: bad);
+      }
+      expect(ScalingStrategies.loadJson('{"id":"s","rules":null}'), hasLength(1));
+    });
+
     test('rules apply in order and later wins; clamps and font scale', () {
       final s = ScalingStrategy.define('r', register: false, rules: [
         ScalingRule.on({DeviceClass.tablet},

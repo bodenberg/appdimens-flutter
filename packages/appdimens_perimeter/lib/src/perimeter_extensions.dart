@@ -122,6 +122,15 @@ extension AppDimensPerimeterDp on num {
 
   double get prsspPx =>
       prssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get prhspPx =>
+      prhsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get prwspPx =>
+      prwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get prsemPx => prsdpPx;
+  double get prhemPx => prhdpPx;
+  double get prwemPx => prwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

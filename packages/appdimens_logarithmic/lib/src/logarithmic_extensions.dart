@@ -132,6 +132,15 @@ extension AppDimensLogarithmicDp on num {
 
   double get logsspPx =>
       logssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get loghspPx =>
+      loghsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get logwspPx =>
+      logwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get logsemPx => logsdpPx;
+  double get loghemPx => loghdpPx;
+  double get logwemPx => logwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

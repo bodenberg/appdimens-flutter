@@ -64,7 +64,7 @@ Satellite packages follow the same shape: `<strategy>_engine.dart` (formula + me
 | perimeter | [DOCUMENTATION/perimeter.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/perimeter.md) |
 | density | [DOCUMENTATION/density.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/density.md) |
 | resize | [DOCUMENTATION/resize.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/resize.md) |
-| units (physical) | [DOCUMENTATION/physical-units.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/physical-units.md) |
+| units (physical) | [DOCUMENTATION/units.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/units.md) |
 | custom (user-defined) | [DOCUMENTATION/custom.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/custom.md) + [custom/](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/custom/README.md) guides; agent notes: [custom.md](custom.md) |
 
 **Formal docs:** [MATHEMATICS-AND-CALCULUS.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/MATHEMATICS-AND-CALCULUS.md) · [API-CONVENTIONS.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/API-CONVENTIONS.md)

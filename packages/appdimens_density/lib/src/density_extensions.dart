@@ -131,6 +131,15 @@ extension AppDimensDensityDp on num {
 
   double get dsspPx =>
       dssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get dhspPx =>
+      dhsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get dwspPx =>
+      dwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get dsemPx => dsdpPx;
+  double get dhemPx => dhdpPx;
+  double get dwemPx => dwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

@@ -26,7 +26,9 @@ extension AppDimensPercentDp on num {
   /// EN: Monomorphic fast lane — `base × sw/300`, bit-exact with the engine.
   /// PT: Faixa rápida monomórfica — `base × sw/300`, bit-exato com o engine.
   double get psdp => toDouble() * AppDimensScope.metricsOrDefault.scale;
-  double get psdpa => _v(DpQualifier.smallWidth, ar: true);
+  double get psdpa =>
+      toDouble() *
+      AppDimensScope.metricsOrDefault.defaultScaledAspectRatioMultiplier;
   double get psdpi => _v(DpQualifier.smallWidth, mw: true);
   double get psdpia => _v(DpQualifier.smallWidth, ar: true, mw: true);
 
@@ -74,7 +76,19 @@ extension AppDimensPercentDp on num {
   double get phdpia => _v(DpQualifier.height, ar: true, mw: true);
 
   double get phdpLw => _v(DpQualifier.height, inv: Inverter.phToLw);
+  double get phdpLwa =>
+      _v(DpQualifier.height, inv: Inverter.phToLw, ar: true);
+  double get phdpLwi =>
+      _v(DpQualifier.height, inv: Inverter.phToLw, mw: true);
+  double get phdpLwia =>
+      _v(DpQualifier.height, inv: Inverter.phToLw, ar: true, mw: true);
   double get phdpPw => _v(DpQualifier.height, inv: Inverter.lhToPw);
+  double get phdpPwa =>
+      _v(DpQualifier.height, inv: Inverter.lhToPw, ar: true);
+  double get phdpPwi =>
+      _v(DpQualifier.height, inv: Inverter.lhToPw, mw: true);
+  double get phdpPwia =>
+      _v(DpQualifier.height, inv: Inverter.lhToPw, ar: true, mw: true);
 
   double get phdpPx => phdp * AppDimensScope.metricsOrDefault.density;
 
@@ -88,7 +102,19 @@ extension AppDimensPercentDp on num {
   double get pwdpia => _v(DpQualifier.width, ar: true, mw: true);
 
   double get pwdpLh => _v(DpQualifier.width, inv: Inverter.pwToLh);
+  double get pwdpLha =>
+      _v(DpQualifier.width, inv: Inverter.pwToLh, ar: true);
+  double get pwdpLhi =>
+      _v(DpQualifier.width, inv: Inverter.pwToLh, mw: true);
+  double get pwdpLhia =>
+      _v(DpQualifier.width, inv: Inverter.pwToLh, ar: true, mw: true);
   double get pwdpPh => _v(DpQualifier.width, inv: Inverter.lwToPh);
+  double get pwdpPha =>
+      _v(DpQualifier.width, inv: Inverter.lwToPh, ar: true);
+  double get pwdpPhi =>
+      _v(DpQualifier.width, inv: Inverter.lwToPh, mw: true);
+  double get pwdpPhia =>
+      _v(DpQualifier.width, inv: Inverter.lwToPh, ar: true, mw: true);
 
   double get pwdpPx => pwdp * AppDimensScope.metricsOrDefault.density;
 
@@ -128,6 +154,15 @@ extension AppDimensPercentDp on num {
 
   double get psspPx =>
       pssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get phspPx =>
+      phsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get pwspPx =>
+      pwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get psemPx => psdpPx;
+  double get phemPx => phdpPx;
+  double get pwemPx => pwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

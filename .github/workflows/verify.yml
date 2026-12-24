@@ -72,3 +72,30 @@ jobs:
             fi
           done
           exit $status
+
+  conformance:
+    name: conformance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: appdimens-flutter
+
+      # The cases every AppDimens library must pass, pinned so that a change there arrives by a commit here.
+      - uses: actions/checkout@v4
+        with:
+          repository: bodenberg/appdimens
+          ref: 7659960462d9c738cef18a2fa6aecde425656ccc
+          path: appdimens
+          sparse-checkout: conformance
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+        working-directory: appdimens-flutter
+
+      - run: python3 appdimens/conformance/run.py -- python3 appdimens-flutter/scripts/conformance_adapter.py

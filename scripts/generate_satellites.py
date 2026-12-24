@@ -375,7 +375,12 @@ def gen_extensions(name, cfg):
     A(f"    return fs > 0 ? {stem}wdp / fs : {stem}wdp;")
     A("  }")
     A("")
-    A(f"  double get {stem}sspPx => {stem}ssp * AppDimensScope.metricsOrDefault.density * _safeFs();")
+    for axis in "shw":
+        A(f"  double get {stem}{axis}spPx => {stem}{axis}sp * AppDimensScope.metricsOrDefault.density * _safeFs();")
+    A("")
+    A("  /// No-font-scale text in pixels: the font scale cancels out.")
+    for axis in "shw":
+        A(f"  double get {stem}{axis}emPx => {stem}{axis}dpPx;")
     A("")
     A("  double _safeFs() {")
     A("    final fs = AppDimensScope.metricsOrDefault.fontScale;")

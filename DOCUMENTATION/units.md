@@ -9,11 +9,16 @@ Approximates real-world sizes on screen using density (and an optional calibrate
 ## Calculation used
 
 ```text
-mm → dp = mm × xdpi / 25.4 / density
-cm = mm × 10   ·   inch = mm × 25.4
+mm → dp = mm × xdpi / 25.4 / density      px = dp × density      sp = dp / fontScale
+1 cm = 10 mm   ·   1 inch = 25.4 mm
+radius = dp / 2 (from a diameter)   ·   dp / 2π (from a circumference)
 ```
 
-Defaults assume `xdpi = density × 160`; pass a calibrated ppi for exactness on specific panels.
+Defaults assume `xdpi = density × 160`; pass a calibrated ppi for exactness on specific panels. Every conversion and both
+radius helpers take `xdpi:`.
+
+`toSpFrom…` is meant for `fontSize`: it is divided by the user's font scale, so the text keeps its physical size after
+Flutter scales it.
 
 ## How to use
 
@@ -21,8 +26,10 @@ Defaults assume `xdpi = density × 160`; pass a calibrated ppi for exactness on 
 import 'package:appdimens_units/appdimens_units.dart';
 final card = DimenPhysicalUnits.toDpFromMm(85, scope: scope);   // credit-card width
 final px   = DimenPhysicalUnits.toPxFromInch(2, scope: scope);
+final text = DimenPhysicalUnits.toSpFromMm(4, scope: scope);    // fontSize of a 4 mm text
 final cm   = 25.4.mmToCm;
 final r    = DimenPhysicalUnits.radiusFromDiameter(50, UnitType.mm, scope: scope);
+final r2   = DimenPhysicalUnits.radiusFromCircumference(157, UnitType.mm, scope: scope);
 ```
 
 ## Why use it

@@ -191,7 +191,7 @@ AutoResizeSquare(min: 40, max: 120, child: Icon(Icons.aspect_ratio));""",
         blurb="Physical units: mm/cm/inch → dp/px/sp conversions with optional calibrated ppi, pure unit↔unit converters and radius helpers.",
         usage="""final card = DimenPhysicalUnits.toDpFromMm(85, scope: scope);
 final cm   = 25.4.mmToCm;""",
-        doc="physical-units",
+        doc="units",
         stems=("| mm / cm / inch converters | physical | — | — |\n"),
         pkg="appdimens_units",
     ),

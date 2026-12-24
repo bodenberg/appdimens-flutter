@@ -160,6 +160,15 @@ extension AppDimensFluidDp on num {
 
   double get fsspPx =>
       fssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get fhspPx =>
+      fhsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get fwspPx =>
+      fwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get fsemPx => fsdpPx;
+  double get fhemPx => fhdpPx;
+  double get fwemPx => fwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

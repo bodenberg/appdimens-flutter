@@ -139,6 +139,15 @@ extension AppDimensPowerDp on num {
 
   double get pwsspPx =>
       pwssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get pwhspPx =>
+      pwhsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get pwwspPx =>
+      pwwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get pwsemPx => pwsdpPx;
+  double get pwhemPx => pwhdpPx;
+  double get pwwemPx => pwwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

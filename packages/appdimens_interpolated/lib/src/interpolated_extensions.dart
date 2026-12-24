@@ -140,6 +140,15 @@ extension AppDimensInterpolatedDp on num {
 
   double get isspPx =>
       issp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get ihspPx =>
+      ihsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get iwspPx =>
+      iwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get isemPx => isdpPx;
+  double get ihemPx => ihdpPx;
+  double get iwemPx => iwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

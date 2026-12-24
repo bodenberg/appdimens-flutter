@@ -122,6 +122,15 @@ extension AppDimensFitDp on num {
 
   double get ftsspPx =>
       ftssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get fthspPx =>
+      fthsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get ftwspPx =>
+      ftwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get ftsemPx => ftsdpPx;
+  double get fthemPx => fthdpPx;
+  double get ftwemPx => ftwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;
