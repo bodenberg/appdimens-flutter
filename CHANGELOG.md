@@ -25,6 +25,7 @@ every other name keeps its value.
 - Sample, benchlab and the package tests import `package:material_ui/material_ui.dart` (Flutter 3.47+ deprecates `package:flutter/material.dart`, which made `flutter analyze` fail on stable 3.50). `material_ui` is a dev dependency of the published packages only, so apps keep the `flutter: >=3.27.0` floor; working on this repository needs Flutter 3.47+.
 
 ### Added
+- `apps/sample` shows every feature: all strategies side by side on a simulated window, editable custom JSON, physical units, `ssp` against `sem`, `spaceW`. Its `a`, `hdp`, `wdp` and orientation demos now use the chosen strategy; for most strategies they showed another value. CI builds its web version.
 - `appdimens_percent`: the `a`, `i` and `ia` forms of `phdpLw`, `phdpPw`, `pwdpLh` and `pwdpPh` (12 names), as in the other satellites.
 - Every strategy satellite: text in pixels for all axes, `…hspPx`, `…wspPx`, `…semPx`, `…hemPx` and `…wemPx` (only `…sspPx` existed).
 - `appdimens_units`: `toSpFromCm`, `toSpFromInch`, and an optional `xdpi:` on `toSpFromMm`, `radiusFromDiameter` and `radiusFromCircumference`.

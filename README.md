@@ -253,7 +253,7 @@ final px  = AppDimens.getDimensionInPx(context, DpQualifier.smallWidth, 16);
 | **`appdimens_flutter`** | `common`, `core` (engine/cache/metrics), **scaled** families, provider |
 | **`appdimens_percent`** … **`appdimens_units`** | One package per strategy — mirrors `appdimens-kmp-*` / `appdimens-dynamic-*` |
 | **`appdimens_bom`** | Meta-package re-exporting everything at a coherent version |
-| **`apps/sample`** | Converted sample app (strategy routing demo + benchmark dashboard) |
+| **`apps/sample`** | Sample app with every feature on one page + benchmark dashboard |
 | **`apps/benchlab`** | BenchLab competitor benchmark (A/B methodology, parity tables, reports) |
 
 Full graph and dependency rules: [DOCUMENTATION/MODULES.md](DOCUMENTATION/MODULES.md).
@@ -279,7 +279,7 @@ Full graph and dependency rules: [DOCUMENTATION/MODULES.md](DOCUMENTATION/MODULE
 
 ## 🖥️ Example apps
 
-- **`apps/sample`** — every section of the demo (core extensions, inverters, facilitators, builder chains, auto-resize) plus a benchmark dashboard.
+- **`apps/sample`** — every feature on one page: the 12 strategies on a simulated window, inverters, facilitators, builder chains, auto-resize, custom strategies in code and JSON, physical units and a benchmark dashboard.
 - **`apps/benchlab`** — the BenchLab pipeline (UI probe, isolate engine probe, legacy T1/T2/T3 passes, resolution-parity tables, report export).
 
 ```bash

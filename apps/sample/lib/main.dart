@@ -1,12 +1,13 @@
 /// Author & Developer: Jean Bodenberg
 /// GIT: https://github.com/bodenberg/appdimens
 ///
-/// AppDimens Sample — converted from the AppDimens KMP / Dynamic sample app.
-///
-/// Demonstrates: strategy routing (12 curves), core extensions, orientation
-/// inverters, facilitators + Plain branching, the DimenScaled builder chain,
-/// auto-resize widgets and the performance dashboard.
+/// AppDimens Sample — every feature of the family on one page: the 12
+/// strategies, a window simulator, orientation inverters, facilitators, the
+/// builder chain, auto-resize, custom strategies in code and JSON, physical
+/// units, literal percentages and the performance dashboard.
 library;
+
+import 'dart:math' as math;
 
 import 'package:appdimens_bom/appdimens_bom.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +15,9 @@ import 'package:material_ui/material_ui.dart';
 import 'benchmark_screen.dart';
 import 'custom_strategy_card.dart';
 import 'demo_routing.dart';
+import 'json_strategy_card.dart';
+import 'units_card.dart';
+import 'window_simulator_card.dart';
 
 void main() => runApp(const SampleApp());
 
@@ -57,10 +61,11 @@ class _DemoScreenState extends State<DemoScreen> {
   Widget build(BuildContext context) {
     return DemoCalcScope(
       strategy: _strategy,
-      onStrategyChanged: (s) => setState(() => _strategy = s),
-      child: Scaffold(
+      builder: (context) => Scaffold(
         appBar: AppBar(
-          title: Text('AppDimens SDP Demo', style: TextStyle(fontSize: 18.ssp)),
+          // The title and the picker scale, so the bar has to grow with them.
+          toolbarHeight: math.max(kToolbarHeight, 48.sdp),
+          title: Text('AppDimens', style: TextStyle(fontSize: 18.ssp)),
           actions: [
             StrategyPicker(
               value: _strategy,
@@ -77,21 +82,34 @@ class _DemoScreenState extends State<DemoScreen> {
               _sectionTitle('1. Core extensions (sdp · sdpa · hdp · wdp)'),
               _coreCards(),
               SizedBox(height: 16.sdp),
-              _sectionTitle('2. Orientation inverters (Ph · Lw · Lh)'),
+              _sectionTitle('2. All strategies on a simulated window'),
+              WindowSimulatorCard(strategy: _strategy),
+              SizedBox(height: 16.sdp),
+              _sectionTitle('3. Orientation inverters (Ph · Lw · Lh)'),
               _inverterCards(),
               SizedBox(height: 16.sdp),
               _sectionTitle(
-                  '3. Facilitators (Rotate · Mode · Qualifier · Screen + Plain)'),
+                  '4. Facilitators (Rotate · Mode · Qualifier · Screen + Plain)'),
               _facilitatorCards(),
               SizedBox(height: 16.sdp),
-              _sectionTitle('4. DimenScaled builder chain'),
+              _sectionTitle('5. DimenScaled builder chain'),
               const BuilderCard(),
               SizedBox(height: 16.sdp),
-              _sectionTitle('5. Auto-resize (constraint fitting)'),
+              _sectionTitle('6. Auto-resize (largest size that fits)'),
               const AutoResizeCard(),
               SizedBox(height: 16.sdp),
-              _sectionTitle('6. Custom strategies (cdp · csp)'),
+              _sectionTitle('7. Custom strategies in code (cdp · csp)'),
               const CustomStrategyCard(),
+              SizedBox(height: 16.sdp),
+              _sectionTitle('8. Custom strategy from JSON'),
+              const JsonStrategyCard(),
+              SizedBox(height: 16.sdp),
+              _sectionTitle('9. Physical units (mm · cm · inch)'),
+              const UnitsCard(),
+              SizedBox(height: 16.sdp),
+              _sectionTitle('10. Share of the window (spaceW)'),
+              _demoBar('50.spaceW', 50.spaceW),
+              _demoBar('25.spaceW', 25.spaceW),
               SizedBox(height: 16.sdp),
               FilledButton.icon(
                 icon: const Icon(Icons.speed),
@@ -148,6 +166,11 @@ class _DemoScreenState extends State<DemoScreen> {
   Widget _coreCards() {
     return Column(
       children: [
+        Padding(
+          padding: EdgeInsets.only(bottom: 6.sdp),
+          child: Text('The number is the result. Boxes are drawn up to 220 dp.',
+              style: TextStyle(fontSize: 11.ssp)),
+        ),
         _demoBox('60.demoSwDp → ${60.demoSwDp.toStringAsFixed(1)}', 60.demoSwDp,
             Colors.lightBlue),
         _demoBox('60.demoSwDpa (+AR) → ${60.demoSwDpa.toStringAsFixed(1)}',
@@ -179,24 +202,41 @@ class _DemoScreenState extends State<DemoScreen> {
     return Column(
       children: [
         _demoBox(
-            'demoSdpRotate(50) → ${50.demoSdpRotate(70).toStringAsFixed(1)}',
+            '50.demoSdpRotate(70) → ${50.demoSdpRotate(70).toStringAsFixed(1)}',
             50.demoSdpRotate(70),
             Colors.cyan),
         _demoBox(
-            'demoSdpMode(200, TV) → ${40.demoSdpMode(90, UiModeType.television).toStringAsFixed(1)}',
+            '40.demoSdpMode(90, TV) → ${40.demoSdpMode(90, UiModeType.television).toStringAsFixed(1)}',
             40.demoSdpMode(90, UiModeType.television),
             Colors.green),
         _demoBox(
-            'demoSdpQualifier(120, sw≥600) → ${30.demoSdpQualifier(60, DpQualifier.smallWidth, 600).toStringAsFixed(1)}',
+            '30.demoSdpQualifier(60, sw≥600) → ${30.demoSdpQualifier(60, DpQualifier.smallWidth, 600).toStringAsFixed(1)}',
             30.demoSdpQualifier(60, DpQualifier.smallWidth, 600),
             Colors.amber),
         _demoBox(
-            'Plain chain → ${30.demoSdpRotatePlain(44).toStringAsFixed(1)}',
-            30.demoSdpRotatePlain(44),
+            '30.demoSdpScreen(80, TV, sw≥600) → ${30.demoSdpScreen(80, UiModeType.television, DpQualifier.smallWidth, 600).toStringAsFixed(1)}',
+            30.demoSdpScreen(
+                80, UiModeType.television, DpQualifier.smallWidth, 600),
+            Colors.lime),
+        _demoBox(
+            '30.sdpRotatePlain(44) → ${30.sdpRotatePlain(44).toStringAsFixed(1)}',
+            30.sdpRotatePlain(44),
             Colors.deepOrange),
       ],
     );
   }
+
+  Widget _demoBar(String label, double width) => Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          width: width,
+          margin: EdgeInsets.only(bottom: 8.sdp),
+          padding: EdgeInsets.all(8.sdp),
+          color: Colors.teal.withValues(alpha: 0.25),
+          child: Text('$label = ${width.toStringAsFixed(0)}',
+              style: TextStyle(fontSize: 12.ssp)),
+        ),
+      );
 
   Widget _demoBox(String label, double size, Color color) {
     final s = size.clamp(28, 220).toDouble();
@@ -226,11 +266,16 @@ class _DemoScreenState extends State<DemoScreen> {
   }
 }
 
+/// A `const` widget that reads `16.sdp` is not rebuilt with its parent, so it
+/// listens to the window itself with [AppDimensReactiveBuilder].
 class BuilderCard extends StatelessWidget {
   const BuilderCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AppDimensReactiveBuilder(builder: _build);
+
+  Widget _build(BuildContext context) {
     final resolved = 100
         .scaledDp
         .screen(UiModeType.television, DpQualifier.smallWidth, 600, 250)
@@ -266,7 +311,10 @@ class AutoResizeCard extends StatelessWidget {
   const AutoResizeCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AppDimensReactiveBuilder(builder: _build);
+
+  Widget _build(BuildContext context) {
     return Card(
       child: Padding(
         padding: EdgeInsets.all(16.sdp),
@@ -319,7 +367,7 @@ class StrategyPicker extends StatelessWidget {
       onSelected: onChanged,
       itemBuilder: (context) => [
         for (final s in DemoCalcStrategy.values)
-          PopupMenuItem(value: s, child: Text(s.labelEn)),
+          PopupMenuItem(value: s, child: Text(s.label)),
       ],
       child: LayoutBuilder(builder: (context, constraints) {
         final wide = constraints.maxWidth >= 120.wdp;
@@ -332,7 +380,7 @@ class StrategyPicker extends StatelessWidget {
               if (wide) ...[
                 SizedBox(width: 6.sdp),
                 Flexible(
-                  child: Text(value.labelEn,
+                  child: Text(value.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 13.ssp)),
