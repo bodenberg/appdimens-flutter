@@ -1,332 +1,321 @@
 /// Author & Developer: Jean Bodenberg
 /// GIT: https://github.com/bodenberg/appdimens
 ///
-/// DemoCalcRouting — the strategy-routing layer of the sample app, converted
-/// from the KMP/Dynamic `DemoCalcRouting.kt`. Every `demo*` member re-routes
-/// through the currently selected curve so a single dropdown re-routes the
-/// entire page.
+/// EN The strategy table of the sample: for each of the 12 built-in curves,
+/// the real library names behind every demo value. The `demo*` extensions read
+/// the strategy chosen in the menu, so one tap re-routes the whole page.
+///
+/// PT A tabela de estratégias do exemplo: para cada uma das 12 curvas, os
+/// nomes reais da biblioteca. As extensões `demo*` leem a estratégia escolhida
+/// no menu, então um toque muda a página inteira.
 library;
 
 import 'package:appdimens_bom/appdimens_bom.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum DemoCalcStrategy {
-  scaled('Scaled (default)', 'Scaled (padrão)'),
-  percent('Percent', 'Percentual'),
-  power('Power', 'Potência'),
-  fluid('Fluid', 'Fluido'),
-  auto('Auto', 'Automático'),
-  logarithmic('Logarithmic', 'Logarítmico'),
-  interpolated('Interpolated', 'Interpolado'),
-  diagonal('Diagonal', 'Diagonal'),
-  perimeter('Perimeter', 'Perímetro'),
-  fit('Fit (contain)', 'Fit (conter)'),
-  fill('Fill (cover)', 'Fill (cobrir)'),
-  density('Density', 'Densidade');
+typedef DemoRead = double Function(num v);
 
-  const DemoCalcStrategy(this.labelEn, this.labelPt);
-  final String labelEn;
-  final String labelPt;
+/// The calls of one strategy that the sample shows.
+class DemoCalls {
+  /// Smallest width: plain, `a` (aspect ratio) and `i` (ignore split screen).
+  final DemoRead sw, swA, swI;
+
+  /// Height and width axes.
+  final DemoRead h, w;
+
+  /// Orientation inverters: `sdpPh`, `sdpLw`, `hdpLw`, `wdpLh`.
+  final DemoRead swPh, swLw, hLw, wLh;
+
+  /// Text: follows the user's font scale / ignores it.
+  final DemoRead ssp, sem;
+
+  final double Function(num v, num rotated) rotate;
+  final double Function(num v, num other, UiModeType mode) mode;
+  final double Function(num v, num other, DpQualifier type, num from) qualifier;
+  final double Function(
+      num v, num other, UiModeType mode, DpQualifier type, num from) screen;
+
+  const DemoCalls({
+    required this.sw,
+    required this.swA,
+    required this.swI,
+    required this.h,
+    required this.w,
+    required this.swPh,
+    required this.swLw,
+    required this.hLw,
+    required this.wLh,
+    required this.ssp,
+    required this.sem,
+    required this.rotate,
+    required this.mode,
+    required this.qualifier,
+    required this.screen,
+  });
 }
 
-/// Scope slot mirroring the family's fast-lane publication pattern.
+enum DemoCalcStrategy {
+  scaled('', 'Scaled (default)'),
+  percent('p', 'Percent'),
+  power('pw', 'Power'),
+  fluid('f', 'Fluid'),
+  auto('a', 'Auto'),
+  logarithmic('log', 'Logarithmic'),
+  interpolated('i', 'Interpolated'),
+  diagonal('dg', 'Diagonal'),
+  perimeter('pr', 'Perimeter'),
+  fit('ft', 'Fit (contain)'),
+  fill('fl', 'Fill (cover)'),
+  density('d', 'Density');
+
+  const DemoCalcStrategy(this.prefix, this.label);
+
+  /// Prefix of the names: `pw` gives `pwsdp`, `pwhdp`, `pwssp`…
+  final String prefix;
+  final String label;
+
+  DemoCalls get calls => _calls[this]!;
+}
+
+final Map<DemoCalcStrategy, DemoCalls> _calls = {
+  DemoCalcStrategy.scaled: DemoCalls(
+    sw: (v) => v.sdp,
+    swA: (v) => v.sdpa,
+    swI: (v) => v.sdpi,
+    h: (v) => v.hdp,
+    w: (v) => v.wdp,
+    swPh: (v) => v.sdpPh,
+    swLw: (v) => v.sdpLw,
+    hLw: (v) => v.hdpLw,
+    wLh: (v) => v.wdpLh,
+    ssp: (v) => v.ssp,
+    sem: (v) => v.sem,
+    rotate: (v, r) => v.sdpRotate(r),
+    mode: (v, o, m) => v.sdpMode(o, m),
+    qualifier: (v, o, q, n) => v.sdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.sdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.percent: DemoCalls(
+    sw: (v) => v.psdp,
+    swA: (v) => v.psdpa,
+    swI: (v) => v.psdpi,
+    h: (v) => v.phdp,
+    w: (v) => v.pwdp,
+    swPh: (v) => v.psdpPh,
+    swLw: (v) => v.psdpLw,
+    hLw: (v) => v.phdpLw,
+    wLh: (v) => v.pwdpLh,
+    ssp: (v) => v.pssp,
+    sem: (v) => v.psem,
+    rotate: (v, r) => v.psdpRotate(r),
+    mode: (v, o, m) => v.psdpMode(o, m),
+    qualifier: (v, o, q, n) => v.psdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.psdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.power: DemoCalls(
+    sw: (v) => v.pwsdp,
+    swA: (v) => v.pwsdpa,
+    swI: (v) => v.pwsdpi,
+    h: (v) => v.pwhdp,
+    w: (v) => v.pwwdp,
+    swPh: (v) => v.pwsdpPh,
+    swLw: (v) => v.pwsdpLw,
+    hLw: (v) => v.pwhdpLw,
+    wLh: (v) => v.pwwdpLh,
+    ssp: (v) => v.pwssp,
+    sem: (v) => v.pwsem,
+    rotate: (v, r) => v.pwsdpRotate(r),
+    mode: (v, o, m) => v.pwsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.pwsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.pwsdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.fluid: DemoCalls(
+    sw: (v) => v.fsdp,
+    swA: (v) => v.fsdpa,
+    swI: (v) => v.fsdpi,
+    h: (v) => v.fhdp,
+    w: (v) => v.fwdp,
+    swPh: (v) => v.fsdpPh,
+    swLw: (v) => v.fsdpLw,
+    hLw: (v) => v.fhdpLw,
+    wLh: (v) => v.fwdpLh,
+    ssp: (v) => v.fssp,
+    sem: (v) => v.fsem,
+    rotate: (v, r) => v.fsdpRotate(r),
+    mode: (v, o, m) => v.fsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.fsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.fsdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.auto: DemoCalls(
+    sw: (v) => v.asdp,
+    swA: (v) => v.asdpa,
+    swI: (v) => v.asdpi,
+    h: (v) => v.ahdp,
+    w: (v) => v.awdp,
+    swPh: (v) => v.asdpPh,
+    swLw: (v) => v.asdpLw,
+    hLw: (v) => v.ahdpLw,
+    wLh: (v) => v.awdpLh,
+    ssp: (v) => v.assp,
+    sem: (v) => v.asem,
+    rotate: (v, r) => v.asdpRotate(r),
+    mode: (v, o, m) => v.asdpMode(o, m),
+    qualifier: (v, o, q, n) => v.asdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.asdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.logarithmic: DemoCalls(
+    sw: (v) => v.logsdp,
+    swA: (v) => v.logsdpa,
+    swI: (v) => v.logsdpi,
+    h: (v) => v.loghdp,
+    w: (v) => v.logwdp,
+    swPh: (v) => v.logsdpPh,
+    swLw: (v) => v.logsdpLw,
+    hLw: (v) => v.loghdpLw,
+    wLh: (v) => v.logwdpLh,
+    ssp: (v) => v.logssp,
+    sem: (v) => v.logsem,
+    rotate: (v, r) => v.logsdpRotate(r),
+    mode: (v, o, m) => v.logsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.logsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.logsdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.interpolated: DemoCalls(
+    sw: (v) => v.isdp,
+    swA: (v) => v.isdpa,
+    swI: (v) => v.isdpi,
+    h: (v) => v.ihdp,
+    w: (v) => v.iwdp,
+    swPh: (v) => v.isdpPh,
+    swLw: (v) => v.isdpLw,
+    hLw: (v) => v.ihdpLw,
+    wLh: (v) => v.iwdpLh,
+    ssp: (v) => v.issp,
+    sem: (v) => v.isem,
+    rotate: (v, r) => v.isdpRotate(r),
+    mode: (v, o, m) => v.isdpMode(o, m),
+    qualifier: (v, o, q, n) => v.isdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.isdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.diagonal: DemoCalls(
+    sw: (v) => v.dgsdp,
+    swA: (v) => v.dgsdpa,
+    swI: (v) => v.dgsdpi,
+    h: (v) => v.dghdp,
+    w: (v) => v.dgwdp,
+    swPh: (v) => v.dgsdpPh,
+    swLw: (v) => v.dgsdpLw,
+    hLw: (v) => v.dghdpLw,
+    wLh: (v) => v.dgwdpLh,
+    ssp: (v) => v.dgssp,
+    sem: (v) => v.dgsem,
+    rotate: (v, r) => v.dgsdpRotate(r),
+    mode: (v, o, m) => v.dgsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.dgsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.dgsdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.perimeter: DemoCalls(
+    sw: (v) => v.prsdp,
+    swA: (v) => v.prsdpa,
+    swI: (v) => v.prsdpi,
+    h: (v) => v.prhdp,
+    w: (v) => v.prwdp,
+    swPh: (v) => v.prsdpPh,
+    swLw: (v) => v.prsdpLw,
+    hLw: (v) => v.prhdpLw,
+    wLh: (v) => v.prwdpLh,
+    ssp: (v) => v.prssp,
+    sem: (v) => v.prsem,
+    rotate: (v, r) => v.prsdpRotate(r),
+    mode: (v, o, m) => v.prsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.prsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.prsdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.fit: DemoCalls(
+    sw: (v) => v.ftsdp,
+    swA: (v) => v.ftsdpa,
+    swI: (v) => v.ftsdpi,
+    h: (v) => v.fthdp,
+    w: (v) => v.ftwdp,
+    swPh: (v) => v.ftsdpPh,
+    swLw: (v) => v.ftsdpLw,
+    hLw: (v) => v.fthdpLw,
+    wLh: (v) => v.ftwdpLh,
+    ssp: (v) => v.ftssp,
+    sem: (v) => v.ftsem,
+    rotate: (v, r) => v.ftsdpRotate(r),
+    mode: (v, o, m) => v.ftsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.ftsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.ftsdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.fill: DemoCalls(
+    sw: (v) => v.flsdp,
+    swA: (v) => v.flsdpa,
+    swI: (v) => v.flsdpi,
+    h: (v) => v.flhdp,
+    w: (v) => v.flwdp,
+    swPh: (v) => v.flsdpPh,
+    swLw: (v) => v.flsdpLw,
+    hLw: (v) => v.flhdpLw,
+    wLh: (v) => v.flwdpLh,
+    ssp: (v) => v.flssp,
+    sem: (v) => v.flsem,
+    rotate: (v, r) => v.flsdpRotate(r),
+    mode: (v, o, m) => v.flsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.flsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.flsdpScreen(o, m, q, n),
+  ),
+  DemoCalcStrategy.density: DemoCalls(
+    sw: (v) => v.dsdp,
+    swA: (v) => v.dsdpa,
+    swI: (v) => v.dsdpi,
+    h: (v) => v.dhdp,
+    w: (v) => v.dwdp,
+    swPh: (v) => v.dsdpPh,
+    swLw: (v) => v.dsdpLw,
+    hLw: (v) => v.dhdpLw,
+    wLh: (v) => v.dwdpLh,
+    ssp: (v) => v.dssp,
+    sem: (v) => v.dsem,
+    rotate: (v, r) => v.dsdpRotate(r),
+    mode: (v, o, m) => v.dsdpMode(o, m),
+    qualifier: (v, o, q, n) => v.dsdpQualifier(o, q, n),
+    screen: (v, o, m, q, n) => v.dsdpScreen(o, m, q, n),
+  ),
+};
+
 DemoCalcStrategy _current = DemoCalcStrategy.scaled;
 
-class DemoCalcScope extends StatefulWidget {
+/// Publishes the chosen strategy to the `demo*` extensions below it.
+class DemoCalcScope extends StatelessWidget {
   final DemoCalcStrategy strategy;
-  final ValueChanged<DemoCalcStrategy> onStrategyChanged;
-  final Widget child;
+  final WidgetBuilder builder;
 
-  const DemoCalcScope({
-    super.key,
-    required this.strategy,
-    required this.onStrategyChanged,
-    required this.child,
-  });
+  const DemoCalcScope(
+      {super.key, required this.strategy, required this.builder});
 
   @override
-  State<DemoCalcScope> createState() => _DemoCalcScopeState();
-}
-
-class _DemoCalcScopeState extends State<DemoCalcScope> {
-  @override
-  void initState() {
-    super.initState();
-    _current = widget.strategy;
-  }
-
-  @override
-  void didUpdateWidget(DemoCalcScope oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.strategy != widget.strategy) {
-      setState(() => _current = widget.strategy);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.child;
-}
-
-double _routeSw(num value) {
-  final v = value.toDouble();
-  switch (_current) {
-    case DemoCalcStrategy.scaled:
-      return v.sdp;
-    case DemoCalcStrategy.percent:
-      return v.psdp;
-    case DemoCalcStrategy.power:
-      return v.pwsdp;
-    case DemoCalcStrategy.fluid:
-      return v.fsdp;
-    case DemoCalcStrategy.auto:
-      return v.asdp;
-    case DemoCalcStrategy.logarithmic:
-      return v.logsdp;
-    case DemoCalcStrategy.interpolated:
-      return v.isdp;
-    case DemoCalcStrategy.diagonal:
-      return v.dgsdp;
-    case DemoCalcStrategy.perimeter:
-      return v.prsdp;
-    case DemoCalcStrategy.fit:
-      return v.ftsdp;
-    case DemoCalcStrategy.fill:
-      return v.flsdp;
-    case DemoCalcStrategy.density:
-      return v.dsdp;
+  Widget build(BuildContext context) {
+    _current = strategy;
+    return builder(context);
   }
 }
 
-/// EN: Routing extensions used by the demo UI — each reads the ambient
-/// strategy slot and dispatches to the matching family.
-///
-/// PT: Extensões de roteamento usadas pela UI de demonstração — cada uma lê o
-/// slot da estratégia ambiente e despacha para a família correspondente.
 extension DemoCalcNum on num {
-  double get demoSwDp => _routeSw(this);
-
-  double get demoSwDpa {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return sdpa;
-      case DemoCalcStrategy.percent:
-        return psdpa;
-      case DemoCalcStrategy.power:
-        return pwsdpa;
-      default:
-        return _routeSw(this);
-    }
-  }
-
-  double get demoHdp {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return hdp;
-      case DemoCalcStrategy.percent:
-        return phdp;
-      case DemoCalcStrategy.power:
-        return pwhdp;
-      default:
-        return _routeSw(this);
-    }
-  }
-
-  double get demoWdp {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return wdp;
-      case DemoCalcStrategy.percent:
-        return pwdp;
-      case DemoCalcStrategy.power:
-        return pwwdp;
-      default:
-        return _routeSw(this);
-    }
-  }
-
-  double get demoSwPh {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return sdpPh;
-      default:
-        return hdpAxis();
-    }
-  }
-
-  double get demoSwLw {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return sdpLw;
-      default:
-        return wdpAxis();
-    }
-  }
-
-  double get demoHLw {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return hdpLw;
-      default:
-        return wdpAxis();
-    }
-  }
-
-  double get demoWLh {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return wdpLh;
-      default:
-        return hdpAxis();
-    }
-  }
-
-  double hdpAxis() {
-    switch (_current) {
-      case DemoCalcStrategy.percent:
-        return phdp;
-      case DemoCalcStrategy.power:
-        return pwhdp;
-      case DemoCalcStrategy.fluid:
-        return fhdp;
-      case DemoCalcStrategy.auto:
-        return ahdp;
-      case DemoCalcStrategy.logarithmic:
-        return loghdp;
-      case DemoCalcStrategy.interpolated:
-        return ihdp;
-      case DemoCalcStrategy.diagonal:
-        return dghdp;
-      case DemoCalcStrategy.perimeter:
-        return prhdp;
-      case DemoCalcStrategy.fit:
-        return fthdp;
-      case DemoCalcStrategy.fill:
-        return flhdp;
-      case DemoCalcStrategy.density:
-        return dhdp;
-      case DemoCalcStrategy.scaled:
-        return hdp;
-    }
-  }
-
-  double wdpAxis() {
-    switch (_current) {
-      case DemoCalcStrategy.percent:
-        return pwdp;
-      case DemoCalcStrategy.power:
-        return pwwdp;
-      case DemoCalcStrategy.fluid:
-        return fwdp;
-      case DemoCalcStrategy.auto:
-        return awdp;
-      case DemoCalcStrategy.logarithmic:
-        return logwdp;
-      case DemoCalcStrategy.interpolated:
-        return iwdp;
-      case DemoCalcStrategy.diagonal:
-        return dgwdp;
-      case DemoCalcStrategy.perimeter:
-        return prwdp;
-      case DemoCalcStrategy.fit:
-        return ftwdp;
-      case DemoCalcStrategy.fill:
-        return flwdp;
-      case DemoCalcStrategy.density:
-        return dwdp;
-      case DemoCalcStrategy.scaled:
-        return wdp;
-    }
-  }
-
-  double demoSdpRotate(num rotationValue) {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return sdpRotate(rotationValue);
-      case DemoCalcStrategy.percent:
-        return psdpRotate(rotationValue);
-      case DemoCalcStrategy.power:
-        return pwsdpRotate(rotationValue);
-      case DemoCalcStrategy.fluid:
-        return fsdpRotate(rotationValue);
-      case DemoCalcStrategy.auto:
-        return asdpRotate(rotationValue);
-      case DemoCalcStrategy.logarithmic:
-        return logsdpRotate(rotationValue);
-      case DemoCalcStrategy.interpolated:
-        return isdpRotate(rotationValue);
-      case DemoCalcStrategy.diagonal:
-        return dgsdpRotate(rotationValue);
-      case DemoCalcStrategy.perimeter:
-        return prsdpRotate(rotationValue);
-      case DemoCalcStrategy.fit:
-        return ftsdpRotate(rotationValue);
-      case DemoCalcStrategy.fill:
-        return flsdpRotate(rotationValue);
-      case DemoCalcStrategy.density:
-        return dsdpRotate(rotationValue);
-    }
-  }
-
-  double demoSdpMode(num modeValue, UiModeType uiModeType) {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return sdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.percent:
-        return psdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.power:
-        return pwsdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.fluid:
-        return fsdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.auto:
-        return asdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.logarithmic:
-        return logsdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.interpolated:
-        return isdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.diagonal:
-        return dgsdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.perimeter:
-        return prsdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.fit:
-        return ftsdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.fill:
-        return flsdpMode(modeValue, uiModeType);
-      case DemoCalcStrategy.density:
-        return dsdpMode(modeValue, uiModeType);
-    }
-  }
-
-  double demoSdpQualifier(
-      num qualifiedValue, DpQualifier qualifierType, num qualifierValue) {
-    switch (_current) {
-      case DemoCalcStrategy.scaled:
-        return sdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.percent:
-        return psdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.power:
-        return pwsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.fluid:
-        return fsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.auto:
-        return asdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.logarithmic:
-        return logsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.interpolated:
-        return isdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.diagonal:
-        return dgsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.perimeter:
-        return prsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.fit:
-        return ftsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.fill:
-        return flsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-      case DemoCalcStrategy.density:
-        return dsdpQualifier(qualifiedValue, qualifierType, qualifierValue);
-    }
-  }
-
-  double demoSdpRotatePlain(num alternative,
-          {OrientationRequest orientation = OrientationRequest.landscape}) =>
-      sdpRotatePlain(alternative, orientation: orientation);
+  double get demoSwDp => _current.calls.sw(this);
+  double get demoSwDpa => _current.calls.swA(this);
+  double get demoHdp => _current.calls.h(this);
+  double get demoWdp => _current.calls.w(this);
+  double get demoSwPh => _current.calls.swPh(this);
+  double get demoSwLw => _current.calls.swLw(this);
+  double get demoHLw => _current.calls.hLw(this);
+  double get demoWLh => _current.calls.wLh(this);
+  double demoSdpRotate(num rotated) => _current.calls.rotate(this, rotated);
+  double demoSdpMode(num other, UiModeType mode) =>
+      _current.calls.mode(this, other, mode);
+  double demoSdpQualifier(num other, DpQualifier type, num from) =>
+      _current.calls.qualifier(this, other, type, from);
+  double demoSdpScreen(
+          num other, UiModeType mode, DpQualifier type, num from) =>
+      _current.calls.screen(this, other, mode, type, from);
 }

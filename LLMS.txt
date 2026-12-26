@@ -49,8 +49,11 @@ Important notes:
 
 ## Example code
 
-- [Sample app](apps/sample/lib/main.dart): Strategy-routing demo, facilitators, builder chains, auto-resize
-- [Strategy routing](apps/sample/lib/demo_routing.dart): DemoCalc-style dispatch across all 12 curves
+- [Sample app](apps/sample/lib/main.dart): Every feature on one page: facilitators, builder chains, auto-resize, custom, units
+- [Strategy routing](apps/sample/lib/demo_routing.dart): The names of all 12 strategies in one table
+- [Window simulator](apps/sample/lib/window_simulator_card.dart): Values for any window without a device (`DimenMetrics` + `AppDimensScope.withMetrics`), `ssp` against `sem`
+- [Custom strategy from JSON](apps/sample/lib/json_strategy_card.dart): `ScalingStrategies.loadJson` with error handling
+- [Physical units](apps/sample/lib/units_card.dart): Calibrated ruler, conversions, radii
 - [Custom strategy card](apps/sample/lib/custom_strategy_card.dart): `ScalingStrategy.define`, `scalingFormula`, presets, `ScalingStrategyScope`, `explain()`
 - [Benchmark dashboard](apps/sample/lib/benchmark_screen.dart): In-app calculation/micro/macro/compare phases
 - [BenchLab](apps/benchlab/lib/main.dart): Competitor benchmark with parity tables and report export

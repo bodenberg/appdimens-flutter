@@ -65,5 +65,5 @@ facilitators and sp twins; per-strategy formulas are configured in its
 
 | App | Path | Purpose |
 |---|---|---|
-| Sample | [`apps/sample`](../apps/sample) | Strategy-routing demo + benchmark dashboard (converted from the KMP/Dynamic sample app) |
+| Sample | [`apps/sample`](../apps/sample) | Every feature of the family on one page + benchmark dashboard |
 | BenchLab | [`apps/benchlab`](../apps/benchlab) | Competitor benchmark: UI probe, isolate probe, legacy passes, resolution parity, report export |

@@ -100,3 +100,21 @@ jobs:
         working-directory: appdimens-flutter
 
       - run: python3 appdimens/conformance/run.py -- python3 appdimens-flutter/scripts/conformance_adapter.py
+
+  sample:
+    name: sample
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build the web version of the sample app
+        run: flutter build web
+        working-directory: apps/sample
