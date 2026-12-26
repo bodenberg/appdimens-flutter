@@ -35,6 +35,8 @@ Inside a full configuration, text appears in two places:
 
 **Precedence**, from loosest to tightest: `? :` · `\|\|` · `&&` · comparisons · `+ -` · `* / %` · unary `- + !` · `^`. `^` is right-associative (`2 ^ 3 ^ 2` = 512), and unary minus binds looser than `^` (`-2 ^ 2` = −4).
 
+**Limits**: 64 nesting levels and 300 operators. A formula past them is a `FormatException`.
+
 ### Functions
 
 | Function | Result |

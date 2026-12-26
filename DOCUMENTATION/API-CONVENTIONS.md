@@ -24,7 +24,7 @@ Examples: `sdp`, `sdpa`, `sdpi`, `sdpia`, `sdpPh`, `sdpPha`,
 |---|---|
 | *(none)* | default curve |
 | **a** | aspect-ratio aware: additive in Scaled and Percent (`1 + (d − 300)·(1/300 + k·ln(AR/1.78))`), a multiplier in the others (`1 + k·ln(AR/1.78)`) |
-| **i** | ignore multi-window — returns the raw base inside split-screen |
+| **i** | ignore multi-window — returns the raw base inside split-screen. Flutter does not report split-screen, so tell the library: `AppDimensApp(config: AppDimensConfig(forcedMultiWindow: true), …)` |
 | **ia** | both |
 | **Px** | returns physical pixels instead of logical dp |
 

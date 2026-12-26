@@ -69,16 +69,22 @@ class ScalingExpression {
     final _Node? coefficient;
     if (r is _Var && r.name == 'base') {
       coefficient = _Num(1);
-    } else if (r is _Binary && r.op == '*' && _isBase(r.a) &&
+    } else if (r is _Binary &&
+        r.op == '*' &&
+        _isBase(r.a) &&
         !r.b.reads(_valueVariables)) {
       coefficient = r.b;
-    } else if (r is _Binary && r.op == '*' && _isBase(r.b) &&
+    } else if (r is _Binary &&
+        r.op == '*' &&
+        _isBase(r.b) &&
         !r.a.reads(_valueVariables)) {
       coefficient = r.a;
     } else {
       coefficient = null;
     }
-    return coefficient == null ? null : ScalingExpression._(source, coefficient);
+    return coefficient == null
+        ? null
+        : ScalingExpression._(source, coefficient);
   }
 
   static const Set<String> _valueVariables = {'base', 'scaled', 'factor'};
@@ -282,6 +288,13 @@ class _Parser {
   final Set<String> allowed;
   int i = 0;
 
+  // The limits of the iOS library: a formula from remote JSON cannot
+  // overflow the stack, here or when it is evaluated.
+  static const _maxNesting = 64;
+  static const _maxOperators = 300;
+  int _nesting = 0;
+  int _operators = 0;
+
   _Parser(this.src, this.allowed);
 
   _Node parseAll() {
@@ -292,18 +305,32 @@ class _Parser {
     return n;
   }
 
+  _Node _nested(_Node Function() body) {
+    if (++_nesting > _maxNesting) throw _fail('formula nested too deeply');
+    final n = body();
+    _nesting--;
+    return n;
+  }
+
+  _Node _binary(String op, _Node a, _Node b) {
+    if (++_operators > _maxOperators) {
+      throw _fail('formula has more than $_maxOperators operators');
+    }
+    return _Binary(op, a, b);
+  }
+
   _Node _ternary() {
     final c = _or();
     if (!_eat('?')) return c;
-    final a = _ternary();
+    final a = _nested(_ternary);
     if (!_eat(':')) throw _fail("expected ':'");
-    return _Ternary(c, a, _ternary());
+    return _Ternary(c, a, _nested(_ternary));
   }
 
   _Node _or() {
     var n = _and();
     while (_eat('||')) {
-      n = _Binary('||', n, _and());
+      n = _binary('||', n, _and());
     }
     return n;
   }
@@ -311,7 +338,7 @@ class _Parser {
   _Node _and() {
     var n = _cmp();
     while (_eat('&&')) {
-      n = _Binary('&&', n, _cmp());
+      n = _binary('&&', n, _cmp());
     }
     return n;
   }
@@ -319,7 +346,7 @@ class _Parser {
   _Node _cmp() {
     final n = _add();
     for (final op in _comparisons) {
-      if (_eat(op)) return _Binary(op, n, _add());
+      if (_eat(op)) return _binary(op, n, _add());
     }
     return n;
   }
@@ -328,9 +355,9 @@ class _Parser {
     var n = _mul();
     while (true) {
       if (_eat('+')) {
-        n = _Binary('+', n, _mul());
+        n = _binary('+', n, _mul());
       } else if (_eat('-')) {
-        n = _Binary('-', n, _mul());
+        n = _binary('-', n, _mul());
       } else {
         return n;
       }
@@ -341,11 +368,11 @@ class _Parser {
     var n = _unary();
     while (true) {
       if (_eat('*')) {
-        n = _Binary('*', n, _unary());
+        n = _binary('*', n, _unary());
       } else if (_eat('/')) {
-        n = _Binary('/', n, _unary());
+        n = _binary('/', n, _unary());
       } else if (_eat('%')) {
-        n = _Binary('%', n, _unary());
+        n = _binary('%', n, _unary());
       } else {
         return n;
       }
@@ -353,18 +380,18 @@ class _Parser {
   }
 
   _Node _unary() {
-    if (_eat('-')) return _Unary('-', _unary());
-    if (_eat('+')) return _unary();
+    if (_eat('-')) return _Unary('-', _nested(_unary));
+    if (_eat('+')) return _nested(_unary);
     if (_peekIs('!') && !_peekIs('!=')) {
       _eat('!');
-      return _Unary('!', _unary());
+      return _Unary('!', _nested(_unary));
     }
     return _power();
   }
 
   _Node _power() {
     final n = _primary();
-    return _eat('^') ? _Binary('^', n, _unary()) : n;
+    return _eat('^') ? _binary('^', n, _nested(_unary)) : n;
   }
 
   static final _digit = RegExp(r'[0-9.]');
@@ -377,7 +404,7 @@ class _Parser {
     final c = src[i];
     if (c == '(') {
       i++;
-      final n = _ternary();
+      final n = _nested(_ternary);
       if (!_eat(')')) throw _fail("expected ')'");
       return n;
     }
@@ -405,7 +432,7 @@ class _Parser {
     final args = <_Node>[];
     if (!_eat(')')) {
       do {
-        args.add(_ternary());
+        args.add(_nested(_ternary));
       } while (_eat(','));
       if (!_eat(')')) throw _fail("expected ')'");
     }

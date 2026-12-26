@@ -96,7 +96,7 @@ The built-in `hdp` divides the height by **300**. A custom `height` axis divides
 
 ## Multi-window
 
-`ignoreMultiWindow: true` keeps values unscaled in split screen and freeform windows: the factor is 1, and formulas and transforms are skipped. Value bounds still apply. To react to split screen yourself instead, use a rule (`ScreenCondition(multiWindow: true)`) or read `multiWindow` in a formula. Multi-window comes from `DimenMetrics.isInMultiWindowMode` (force it with `AppDimensConfig(forcedMultiWindow: …)`).
+`ignoreMultiWindow: true` keeps values unscaled in split screen and freeform windows: the factor is 1, and formulas and transforms are skipped. Value bounds still apply. To react to split screen yourself instead, use a rule (`ScreenCondition(multiWindow: true)`) or read `multiWindow` in a formula. Flutter does not report split screen, so `DimenMetrics.isInMultiWindowMode` is false until the app sets it (with `AppDimensConfig(forcedMultiWindow: …)`).
 
 ## Rules
 

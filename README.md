@@ -162,7 +162,7 @@ That exact code scales correctly on phones, tablets, foldables, desktop windows 
 |--------|---------|
 | *(none)* | Default curve |
 | **`a`** | Aspect-ratio aware curve |
-| **`i`** | Ignore multi-window heuristic (returns the raw base inside split-screen) |
+| **`i`** | Ignore multi-window heuristic (returns the raw base inside split-screen, which the app reports with `AppDimensConfig(forcedMultiWindow: true)`) |
 | **`ia`** | Both |
 
 ```dart
