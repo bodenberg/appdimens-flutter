@@ -6,7 +6,7 @@ name: verify
 # "The log was not found. It may have been deleted based on retention settings."
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request: {}
   workflow_dispatch: {}
 
@@ -15,12 +15,13 @@ permissions:
 
 concurrency:
   group: verify-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -36,7 +37,7 @@ jobs:
             name: verify-windows
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -78,15 +79,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: appdimens-flutter
 
       # The cases every AppDimens library must pass, pinned so that a change there arrives by a commit here.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: bodenberg/appdimens
-          ref: 7659960462d9c738cef18a2fa6aecde425656ccc
+          ref: 8939c4127c8d557fbb13186ad537576a9407e872
           path: appdimens
           sparse-checkout: conformance
 
