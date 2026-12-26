@@ -69,7 +69,99 @@ void main() {
     });
   });
 
+  group('percent with aspect ratio follows Scaled', () {
+    const landscape = ScreenConfiguration(
+      screenWidthDp: 1280,
+      screenHeightDp: 800,
+      densityDpi: 320,
+      fontScale: 1.3,
+      orientation: ScreenConfiguration.orientationLandscape,
+    );
+    for (final (cfg, split) in [
+      (_phoneCfg, false),
+      (landscape, false),
+      (landscape, true),
+    ]) {
+      test('${cfg.screenWidthDp}x${cfg.screenHeightDp} split=$split', () {
+        final m = DimenMetrics.from(cfg, isInMultiWindowMode: split);
+        AppDimensScope.withMetrics(m, () {
+          final pairs = [
+            (16.psdpa, 16.sdpa),
+            (16.psdpia, 16.sdpia),
+            (16.psdpLha, 16.sdpLha),
+            (16.psdpPha, 16.sdpPha),
+            (16.phdpa, 16.hdpa),
+            (16.phdpLwa, 16.hdpLwa),
+            (16.phdpLwi, 16.hdpLwi),
+            (16.phdpLwia, 16.hdpLwia),
+            (16.phdpPwa, 16.hdpPwa),
+            (16.phdpPwi, 16.hdpPwi),
+            (16.phdpPwia, 16.hdpPwia),
+            (16.pwdpa, 16.wdpa),
+            (16.pwdpLha, 16.wdpLha),
+            (16.pwdpLhi, 16.wdpLhi),
+            (16.pwdpLhia, 16.wdpLhia),
+            (16.pwdpPha, 16.wdpPha),
+            (16.pwdpPhi, 16.wdpPhi),
+            (16.pwdpPhia, 16.wdpPhia),
+          ];
+          for (final (i, (percent, scaled)) in pairs.indexed) {
+            expect(percent, closeTo(scaled, 1e-9), reason: 'pair $i');
+          }
+          // The chain and the names go through the same kernel.
+          expect(DimenPercent.scaled(16).withAspectRatio().resolve(),
+              closeTo(16.sdpa, 1e-9));
+          if (!split) {
+            expect(
+                DimenPercent.scaled(16)
+                    .withAspectRatio(sensitivityK: 0.01)
+                    .resolve(),
+                closeTo(16 * m.scaledMultiplier(true, 0.01), 1e-9));
+            expect(
+                () => DimenPercent.scaled(16)
+                    .withAspectRatio(sensitivityK: double.nan)
+                    .resolve(),
+                throwsArgumentError);
+          }
+        });
+      });
+    }
+
+    test('text pixel twins', () {
+      AppDimensScope.withMetrics(DimenMetrics.from(landscape), () {
+        // follow: base x factor x font scale x density; em: without the scale.
+        expect(16.phspPx, closeTo(16.phdp * 1.3 * 2, 1e-9));
+        expect(16.pwwspPx, closeTo(16.pwwdp * 1.3 * 2, 1e-9));
+        expect(16.psemPx, closeTo(16.psdp * 2, 1e-9));
+        expect(16.ahemPx, closeTo(16.ahdp * 2, 1e-9));
+        expect(16.logwemPx, closeTo(16.logwdp * 2, 1e-9));
+      });
+    });
+  });
+
   group('units', () {
+    test('sp keeps the physical size and radius follows the circumference', () {
+      const scope = FakeAppDimensContext(
+          configuration: ScreenConfiguration(densityDpi: 440, fontScale: 1.3));
+      final dp = DimenPhysicalUnits.toDpFromMm(10, scope: scope, xdpi: 400);
+      expect(dp, closeTo(10 / 25.4 * 400 / 2.75, 1e-9));
+      for (final sp in [
+        DimenPhysicalUnits.toSpFromMm(10, scope: scope, xdpi: 400),
+        DimenPhysicalUnits.toSpFromCm(1, scope: scope, xdpi: 400),
+        DimenPhysicalUnits.toSpFromInch(10 / 25.4, scope: scope, xdpi: 400),
+      ]) {
+        expect(sp * 1.3, closeTo(dp, 1e-9));
+      }
+      expect(
+          DimenPhysicalUnits.radiusFromCircumference(100, UnitType.dp,
+              scope: scope),
+          closeTo(15.915494309189533, 1e-12));
+      expect(
+          DimenPhysicalUnits.radiusFromDiameter(10, UnitType.mm,
+              scope: scope, xdpi: 400),
+          closeTo(dp / 2, 1e-9));
+    });
+
     test('25.4 mm equals 16 dp at the 160 dpi reference', () {
       const base = FakeAppDimensContext();
       expect(

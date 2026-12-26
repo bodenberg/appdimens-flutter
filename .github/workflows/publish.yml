@@ -47,7 +47,8 @@ jobs:
                    appdimens_diagonal appdimens_fill appdimens_fit \
                    appdimens_fluid appdimens_interpolated \
                    appdimens_logarithmic appdimens_percent appdimens_perimeter \
-                   appdimens_power appdimens_resize appdimens_units; do
+                   appdimens_power appdimens_resize appdimens_units \
+                   appdimens_custom; do
             echo "::group::dry-run ${p}"
             ( cd "packages/$p" && flutter pub publish --dry-run ) || status=1
             echo "::endgroup::"
@@ -68,6 +69,6 @@ jobs:
                    appdimens_interpolated appdimens_diagonal \
                    appdimens_perimeter appdimens_density appdimens_fill \
                    appdimens_fit appdimens_resize appdimens_units \
-                   appdimens_bom; do
+                   appdimens_custom appdimens_bom; do
             ( cd "packages/$p" && dart pub publish --force )
           done

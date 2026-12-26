@@ -5,19 +5,14 @@ prepared: versioned intra-workspace constraints (`^3.2.0`), per-package
 README/CHANGELOG/LICENSE, and `publish_to: none` on the apps (never
 published).
 
-## Status (2026-08-22)
+## Status (2026-12-24)
 
-- **Live on pub.dev:** appdimens_flutter, percent, power, fluid, interpolated,
-  diagonal, perimeter, density, resize, units, auto, logarithmic.
-- **`appdimens_custom`** (custom scaling strategies). The BOM depends on it, so publish it before `appdimens_bom`.
-- **Pending** (blocked by pub.dev's *daily* new-package rate limit — 12/day):
-  `appdimens_fill`, `appdimens_fit`, `appdimens_bom`. Retry after the window
-  resets:
-
-```bash
-for p in appdimens_fill appdimens_fit appdimens_bom; do \
-  (cd "packages/$p" && dart pub publish --force); done
-```
+- **Live on pub.dev at 3.2.0:** the 15 packages other than `appdimens_custom`, from the code of 2026-08.
+- **Never published:** `appdimens_custom`.
+- **In `main` and not on pub.dev:** everything under "Latest" in [CHANGELOG.md](CHANGELOG.md). It changes the 11 strategy
+  satellites, `appdimens_units`, `appdimens_custom` and `appdimens_bom` (which now depends on `appdimens_custom`). pub.dev does
+  not accept a second 3.2.0, so the next release needs a new version in every `pubspec.yaml`. 3.3.0 fits: it adds names and
+  changes results. The BOM's constraints must move to that version too, or it can resolve to the old packages.
 
 > The principal artifact is named `appdimens_flutter`: pub.dev rejected the
 > bare name `appdimens` as too similar to the existing `app_dimen` package.
@@ -35,7 +30,7 @@ for p in appdimens_fill appdimens_fit appdimens_bom; do \
 ## 1. Validate everything
 
 ```bash
-for p in appdimens appdimens_auto appdimens_bom appdimens_density \
+for p in appdimens_flutter appdimens_auto appdimens_bom appdimens_density \
          appdimens_diagonal appdimens_fill appdimens_fit appdimens_fluid \
          appdimens_interpolated appdimens_logarithmic appdimens_percent \
          appdimens_perimeter appdimens_power appdimens_resize appdimens_units appdimens_custom; do
@@ -80,7 +75,7 @@ publishable packages).
 1. On pub.dev → package Admin → *Automated publishing*, register the GitHub
    repository/workflow.
 2. Use `.github/workflows/publish.yml` in this repo (tag `v3.x.y` → publishes
-   all 15 packages in order with `--force`).
+   all 16 packages in order with `--force`).
 
 ## 4. Version policy
 
@@ -93,6 +88,6 @@ publishable packages).
 
 - [ ] `flutter analyze .` zero issues
 - [ ] `flutter test packages apps` green
-- [ ] `--dry-run` clean on all 15 packages
+- [ ] `--dry-run` clean on all 16 packages
 - [ ] Root CHANGELOG updated
 - [ ] Tag pushed after publishing

@@ -122,6 +122,15 @@ extension AppDimensDiagonalDp on num {
 
   double get dgsspPx =>
       dgssp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get dghspPx =>
+      dghsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get dgwspPx =>
+      dgwsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get dgsemPx => dgsdpPx;
+  double get dghemPx => dghdpPx;
+  double get dgwemPx => dgwdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

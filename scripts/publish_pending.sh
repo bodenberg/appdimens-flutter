@@ -1,15 +1,14 @@
 #!/usr/bin/env zsh
-# AppDimens Flutter — publica os pacotes pendentes da família 3.2.0
-# (bloqueados em 22/08/2026 pelo limite diário de criação de pacotes no pub.dev)
+# AppDimens Flutter — publica o pacote que ainda não existe no pub.dev
 #
 # Uso:
-#   ./scripts/publish_pending.sh          # valida (dry-run) os 3 pendentes
-#   ./scripts/publish_pending.sh go       # publica fill → fit → bom (--force)
+#   ./scripts/publish_pending.sh          # valida (dry-run) o pendente
+#   ./scripts/publish_pending.sh go       # publica appdimens_custom (--force)
 
 # Autossuficiente: garante flutter/dart mesmo fora do shell interativo
 [[ -d "$HOME/development/flutter/bin" ]] && export PATH="$HOME/development/flutter/bin:$PATH"
 
-ORDER=(appdimens_fill appdimens_fit appdimens_bom)
+ORDER=(appdimens_custom)
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MODE="${1:-check}"
 FAIL=()
@@ -29,8 +28,8 @@ done
 
 echo "\n──────────────────────────────"
 if [[ ${#FAIL[@]} -eq 0 ]]; then
-  [[ "$MODE" == "go" ]] && echo "✓ Família AppDimens 3.2.0 completa no pub.dev." \
-                    || echo "✓ 3/3 pendentes validados (0 warnings). Rode './scripts/publish_pending.sh go'."
+  [[ "$MODE" == "go" ]] && echo "✓ appdimens_custom publicado." \
+                    || echo "✓ Pendente validado (0 warnings). Rode './scripts/publish_pending.sh go'."
 else
   echo "✗ Falharam: ${FAIL[*]}"
   echo "  Se foi rate limit ('blocked'), espere a cota diária liberar e rode novamente."

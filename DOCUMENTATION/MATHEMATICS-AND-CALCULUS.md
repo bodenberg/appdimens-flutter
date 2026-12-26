@@ -89,7 +89,7 @@ SP px       = sp · density · fontScale
 
 | Strategy | Formula | Notes |
 |---|---|---|
-| Percent | `b · d·ι` | same linear law as Scaled; literal family: `(p/100)·axis` |
+| Percent | `b · d·ι` | same law as Scaled, aspect ratio included; literal family: `(p/100)·axis` |
 | Power | `b · (d·ι)^{0.75}` | sub-linear growth (Stevens-like) |
 | Fluid | plateaus `b×0.8` ≤ 320, `b×1.2` ≥ 768, linear lerp between | CSS-clamp-like |
 | Auto | `d ≤ 480 : d·ι`; else `480·ι + 0.4·ln(1 + (d−480)·ι)` | linear phones, damped tablets |
@@ -101,10 +101,11 @@ SP px       = sp · density · fontScale
 | Perimeter | `(s_min + s_max) / 833` | qualifier-independent |
 | Density | `b · (dpi/160)` | px path multiplies density again |
 | Resize | step table `[min…max]` (cap 4096, ends exactly at max) + binary search for the largest fitting candidate | not a curve |
-| Units | `mm → dp = mm · xdpi / 25.4 / density`; cm = mm×10; inch = mm×25.4; pure converters for unit↔unit | approximate physical size |
+| Units | `mm → dp = mm · xdpi / 25.4 / density`; `sp = dp / fontScale`; 1 cm = 10 mm; 1 inch = 25.4 mm; radius = `dp / 2` or `dp / 2π`; pure converters for unit↔unit | approximate physical size |
 
-**Aspect ratio for satellites:** every satellite applies the multiplier
-**after** its base formula:
+**Aspect ratio for satellites:** Percent uses the additive law of Scaled
+(section 4), with the axis of the call in place of `sw`. Every other satellite
+applies the multiplier **after** its base formula:
 
 ```text
 out = baseFormula · aspectRatioMultiplier(k)
@@ -169,6 +170,10 @@ otherwise: (sw − w) ≥ sw × 10%   ⇒ constrained (return base unscaled)
 
 ## 9. Precision policy
 
+* CI runs the 15 347 cases of the family's
+  [conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance)
+  against these packages (`scripts/conformance_adapter.py`). Built-in strategies
+  must agree with `appdimens-dynamic` within 3 parts per million.
 * Dart runs doubles; Kotlin runs floats. Differences appear after ~7 significant
   digits (e.g. `16.sdp` on a 392 dp phone differs from the float result by
   ≈ 3×10⁻⁷ dp).

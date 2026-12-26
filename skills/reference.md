@@ -36,7 +36,7 @@ Regenerate package metadata with [`scripts/generate_package_docs.py`](https://gi
 | perimeter | [DOCUMENTATION/perimeter.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/perimeter.md) |
 | density | [DOCUMENTATION/density.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/density.md) |
 | resize | [DOCUMENTATION/resize.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/resize.md) |
-| units (physical) | [DOCUMENTATION/physical-units.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/physical-units.md) |
+| units (physical) | [DOCUMENTATION/units.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/units.md) |
 | custom (user-defined) | [DOCUMENTATION/custom.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/custom.md) + [custom/](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/custom/README.md) guides |
 
 **Formal math:** [MATHEMATICS-AND-CALCULUS.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/MATHEMATICS-AND-CALCULUS.md)

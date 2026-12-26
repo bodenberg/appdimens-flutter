@@ -816,8 +816,11 @@ abstract final class ScalingStrategyJson {
           }
           return ScalingCurve.breakpoints([
             for (var i = 0; i < pts.length; i++)
-              Breakpoint(_req((pts[i] as Map)['at'], '$path.points[$i].at'),
-                  _req((pts[i] as Map)['factor'], '$path.points[$i].factor')),
+              if (pts[i] case final Map p)
+                Breakpoint(_req(p['at'], '$path.points[$i].at'),
+                    _req(p['factor'], '$path.points[$i].factor'))
+              else
+                throw FormatException('$path.points[$i] must be an object'),
           ]);
         }(),
       'expression' => () {
@@ -917,7 +920,11 @@ abstract final class ScalingStrategyJson {
     if (d is String) {
       devices = {DeviceClass.fromJson(d)};
     } else if (d is List) {
-      devices = {for (final x in d) DeviceClass.fromJson(x as String)};
+      devices = {
+        for (final x in d)
+          DeviceClass.fromJson(_str(x, '$path.device entries') ??
+              (throw FormatException('$path.device entries must be strings'))),
+      };
     } else if (d != null) {
       throw FormatException('$path.device must be a string or array');
     }
@@ -950,6 +957,13 @@ abstract final class ScalingStrategyJson {
         null => null,
         final Map m => m,
         _ => throw FormatException('$path must be an object'),
+      };
+
+  /// EN Present values must be strings; `null` / absent → null.
+  static String? _str(Object? v, String path) => switch (v) {
+        null => null,
+        final String s => s,
+        _ => throw FormatException('$path must be a string'),
       };
 
   /// EN Present values must be booleans; `null` / absent → null.
@@ -985,6 +999,9 @@ abstract final class ScalingStrategyJson {
           rules: cfg.rules);
     }
     final rawRules = v['rules'];
+    if (rawRules != null && rawRules is! List) {
+      throw FormatException('$path.rules must be an array');
+    }
     final rules = <ScalingRule>[];
     if (rawRules is List) {
       for (var i = 0; i < rawRules.length; i++) {
@@ -998,7 +1015,7 @@ abstract final class ScalingStrategyJson {
           readCondition(_obj(r['when'], '$path.rules[$i].when') ?? const {},
               '$path.rules[$i].when'),
           readPatch(set, '$path.rules[$i].set'),
-          name: r['name'] as String?,
+          name: _str(r['name'], '$path.rules[$i].name'),
         ));
       }
     }
@@ -1022,7 +1039,7 @@ abstract final class ScalingStrategyJson {
     if (root is List) {
       items = root;
     } else if (root is Map && root.containsKey('strategies')) {
-      final version = (root['version'] as num?)?.toInt() ?? formatVersion;
+      final version = _num(root['version'], 'version')?.toInt() ?? formatVersion;
       if (version > formatVersion) {
         throw FormatException('Unsupported strategies format version $version');
       }
@@ -1030,7 +1047,7 @@ abstract final class ScalingStrategyJson {
         throw const FormatException('strategies must be an array');
       }
       items = root['strategies'] as List;
-      defaultId = root['default'] as String?;
+      defaultId = _str(root['default'], 'default');
     } else if (root is Map) {
       items = [root];
     } else {
@@ -1060,7 +1077,7 @@ abstract final class ScalingStrategyJson {
             "Cyclic 'extends': ${[...stack, id].join(' → ')}");
       }
       final v = raw[id]!;
-      final parentId = v['extends'] as String?;
+      final parentId = _str(v['extends'], '$id.extends');
       final ScalingConfig parent;
       if (parentId == null) {
         parent = ScalingConfig();

@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # AppDimens Flutter — publicação da família 3.2.0 no pub.dev
 # Uso:
-#   ./scripts/publish_all.sh check    # valida (dry-run) os 15 pacotes
+#   ./scripts/publish_all.sh check    # valida (dry-run) os 16 pacotes
 #   ./scripts/publish_all.sh go       # publica na ordem (pede y/N por pacote)
 #   ./scripts/publish_all.sh go force # publica sem perguntar (--force)
 
@@ -32,7 +32,7 @@ done
 
 echo "\n──────────────────────────────"
 if [[ ${#FAIL[@]} -eq 0 ]]; then
-  [[ "$MODE" == "go" ]] && echo "✓ Família 3.2.0 publicada com sucesso." || echo "✓ 15/15 pacotes válidos (0 warnings). Pronto para 'go'."
+  [[ "$MODE" == "go" ]] && echo "✓ Família 3.2.0 publicada com sucesso." || echo "✓ 16/16 pacotes válidos (0 warnings). Pronto para 'go'."
 else
   echo "✗ Falhas: ${FAIL[*]}"
   exit 1

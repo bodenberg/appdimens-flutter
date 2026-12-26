@@ -45,7 +45,7 @@ Screen` + Plain pairs), sp twins (`ssp`) and no-font-scale stems (`sem`):
 | mm / cm / inch converters | physical | — | — |
 
 
-See the complete guide: [DOCUMENTATION/physical-units.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/physical-units.md) ·
+See the complete guide: [DOCUMENTATION/units.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/units.md) ·
 [Math](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/MATHEMATICS-AND-CALCULUS.md) ·
 [API conventions](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/API-CONVENTIONS.md)
 

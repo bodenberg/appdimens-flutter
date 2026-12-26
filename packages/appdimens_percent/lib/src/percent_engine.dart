@@ -3,8 +3,8 @@
 ///
 /// Library: AppDimens
 ///
-/// Percent strategy engine — `base × axis/300` plus the literal percentage
-/// family (`spaceW`, `spaceH`, …).
+/// Percent strategy engine — the Scaled law (`base × axis/300`, additive aspect
+/// ratio) plus the literal percentage family (`spaceW`, `spaceH`, …).
 library;
 
 import 'package:appdimens_flutter/appdimens.dart';
@@ -19,24 +19,42 @@ import 'package:appdimens_flutter/appdimens.dart';
 /// escala.
 abstract final class DimenPercent {
   /// Linear percent kernel used by the `psdp/phdp/pwdp` families.
+  ///
+  /// EN: The aspect ratio is **additive**, as in Scaled:
+  /// `base × (1 + (axis − 300) × (1/300 + k × lnAR))`. The other satellites
+  /// multiply their factor by `1 + k × lnAR` instead.
+  ///
+  /// PT: A proporção de tela é **aditiva**, como no Scaled. Os demais
+  /// satélites multiplicam o fator por `1 + k × lnAR`.
   static double dp(
     double base,
     DimenMetrics metrics,
     DpQualifier effectiveQualifier,
     bool applyAspectRatio,
     double? customSensitivityK,
-  ) =>
-      StrategyResolution.applyAr(
-        base * switch (effectiveQualifier) {
-          DpQualifier.smallWidth => metrics.smallestWidthDp *
-              DimenCache.invBaseRatio,
-          DpQualifier.width => metrics.screenWidthFactor,
-          DpQualifier.height => metrics.screenHeightFactor,
-        },
-        metrics,
-        applyAspectRatio,
-        customSensitivityK,
-      );
+  ) {
+    if (!applyAspectRatio) {
+      return base *
+          switch (effectiveQualifier) {
+            DpQualifier.smallWidth => metrics.scale,
+            DpQualifier.width => metrics.screenWidthFactor,
+            DpQualifier.height => metrics.screenHeightFactor,
+          };
+    }
+    final double slope;
+    if (customSensitivityK == null) {
+      slope = metrics.aspectRatioSlope;
+    } else {
+      if (!customSensitivityK.isFinite) {
+        throw ArgumentError.value(
+            customSensitivityK, 'customSensitivityK', 'must be finite');
+      }
+      slope = DimenCache.adjustmentScale +
+          customSensitivityK * metrics.logNormalizedAspectRatio;
+    }
+    final d = StrategyResolution.axisDp(metrics, effectiveQualifier);
+    return base * (1 + (d - DesignScaleConstants.baseWidthDp) * slope);
+  }
 
   /// Starts the conditional [StrategyChain] for this strategy.
   static StrategyChain scaled(num value) => StrategyChain(

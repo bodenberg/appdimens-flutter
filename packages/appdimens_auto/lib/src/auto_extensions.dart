@@ -127,6 +127,15 @@ extension AppDimensAutoDp on num {
 
   double get asspPx =>
       assp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get ahspPx =>
+      ahsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+  double get awspPx =>
+      awsp * AppDimensScope.metricsOrDefault.density * _safeFs();
+
+  /// No-font-scale text in pixels: the font scale cancels out.
+  double get asemPx => asdpPx;
+  double get ahemPx => ahdpPx;
+  double get awemPx => awdpPx;
 
   double _safeFs() {
     final fs = AppDimensScope.metricsOrDefault.fontScale;

@@ -6,10 +6,29 @@ Dynamic family.
 
 ## Latest — in production (`main`)
 
+### Fixed — results change
+These calls gave a different number from the other AppDimens libraries. The layout of an app that uses them changes on update;
+every other name keeps its value.
+
+| Call | Before | Now | If you relied on the old number |
+|---|---|---|---|
+| `appdimens_percent` with aspect ratio: `psdpa`, `phdpa`, `pwdpa`, `psspa`, their inverter and `ia` forms, `DimenPercent.scaled(x).withAspectRatio()` | multiplied by `1 + k·ln(AR/1.78)`: `16.psdpa` = 21.93 on 411 × 891, 42.65 on 1280 × 800 | additive law, equal to `sdpa`: 22.85 and 40.39 | `16.psdp * AppDimensScope.metricsOrDefault.defaultAspectRatioMultiplier` |
+| `DimenPhysicalUnits.toSpFromMm` | pixels ÷ font scale, so too large by the pixel density: 10 mm = 173.2 at density 2.75 | dp ÷ font scale: 63.0 | remove any `/ devicePixelRatio` you added around it |
+| `DimenPhysicalUnits.radiusFromCircumference` | half the radius: 100 dp = 7.96 | `dp / 2π`: 15.92 | remove any `* 2` you added around it |
+| `ScalingStrategies.loadJson` with `rules` that is not an array | accepted, the rules were ignored | `FormatException` | write `rules` as an array |
+
+### Fixed
+- `ScalingStrategies.loadJson` reports a wrong type in `version`, `default`, `extends`, a rule `name`, a `device` entry or a breakpoint as a `FormatException` with its path. It used to be a `TypeError`, which `on FormatException` does not catch.
+- The publish workflow includes `appdimens_custom`, which `appdimens_bom` depends on.
+
 ### Changed
 - Sample, benchlab and the package tests import `package:material_ui/material_ui.dart` (Flutter 3.47+ deprecates `package:flutter/material.dart`, which made `flutter analyze` fail on stable 3.50). `material_ui` is a dev dependency of the published packages only, so apps keep the `flutter: >=3.27.0` floor; working on this repository needs Flutter 3.47+.
 
 ### Added
+- `appdimens_percent`: the `a`, `i` and `ia` forms of `phdpLw`, `phdpPw`, `pwdpLh` and `pwdpPh` (12 names), as in the other satellites.
+- Every strategy satellite: text in pixels for all axes, `…hspPx`, `…wspPx`, `…semPx`, `…hemPx` and `…wemPx` (only `…sspPx` existed).
+- `appdimens_units`: `toSpFromCm`, `toSpFromInch`, and an optional `xdpi:` on `toSpFromMm`, `radiusFromDiameter` and `radiusFromCircumference`.
+- CI runs the 15 347 cases of the AppDimens conformance kit (`scripts/conformance_adapter.py`); all pass.
 - **`appdimens_custom`: custom scaling strategies**, a port of Android `appdimens-dynamic-custom`.
   - **Config format:** the same JSON as every AppDimens platform. It covers reference frame, axis, curves (linear, power, logarithmic, interpolated, constant, breakpoints, free-form text expression, function), a per-value text formula, factor/value bounds, aspect ratio, font-scale policy, and rules per device class / screen range / orientation / multi-window.
   - **Composition:** `extend` from built-ins and presets.
