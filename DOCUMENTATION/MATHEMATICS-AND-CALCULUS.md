@@ -170,7 +170,7 @@ otherwise: (sw − w) ≥ sw × 10%   ⇒ constrained (return base unscaled)
 
 ## 9. Precision policy
 
-* CI runs the 15 347 cases of the family's
+* CI runs the 15 360 cases of the family's
   [conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance)
   against these packages (`scripts/conformance_adapter.py`). Built-in strategies
   must agree with `appdimens-dynamic` within 3 parts per million.
