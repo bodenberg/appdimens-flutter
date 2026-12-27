@@ -8,6 +8,8 @@
 
 ## Installation
 
+> New package: it is not on pub.dev yet and comes with the next release.
+
 ```bash
 flutter pub add appdimens_custom
 ```
