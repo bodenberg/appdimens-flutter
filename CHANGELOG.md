@@ -20,6 +20,7 @@ every other name keeps its value.
 
 ### Fixed
 - `AutoResizeText` measures with the style it inherits and the text direction, so letter spacing or a wider font from `DefaultTextStyle` no longer overflows the box.
+- Strategies JSON nested more than 64 levels is a `FormatException`, as in the other AppDimens libraries.
 - A custom formula nested more than 64 levels or with more than 300 operators is a `FormatException`, as on iOS. Extreme ones used to be a `StackOverflowError`.
 - `ScalingStrategies.loadJson` reports a wrong type in `version`, `default`, `extends`, a rule `name`, a `device` entry or a breakpoint as a `FormatException` with its path. It used to be a `TypeError`, which `on FormatException` does not catch.
 - The publish workflow includes `appdimens_custom`, which `appdimens_bom` depends on.

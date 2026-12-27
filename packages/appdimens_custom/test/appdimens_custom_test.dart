@@ -80,6 +80,20 @@ void main() {
       expect(ScalingFormula('base${'+1' * 300}').isProportional, isFalse);
     });
 
+    test('JSON nested more than 64 levels is a FormatException', () {
+      String doc(String note) =>
+          '{"version": 1, "strategies": [{"id": "nest", "note": $note}]}';
+      String nested(int n) => doc('${'[' * n}${']' * n}');
+      for (final n in [62, 1000, 200000]) {
+        expect(
+            () => ScalingStrategies.loadJson(nested(n)), throwsFormatException);
+      }
+      expect(ScalingStrategies.loadJson(nested(61)), contains('nest'));
+      // Brackets inside a string, after an escaped quote too, are only text.
+      final text = r'\"' + '[' * 1000;
+      expect(ScalingStrategies.loadJson(doc('"$text"')), contains('nest'));
+    });
+
     test('wrong JSON types are a FormatException, never a TypeError', () {
       for (final bad in [
         '{"id":"s","rules":{}}',

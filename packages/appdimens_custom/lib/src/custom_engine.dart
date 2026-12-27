@@ -1022,12 +1022,40 @@ abstract final class ScalingStrategyJson {
     return cfg.copyWith(rules: [...parent.rules, ...rules]).validate();
   }
 
+  static const _maxDepth = 64;
+
+  /// Remote JSON nested without end is refused, as on every platform.
+  static void _checkDepth(String json) {
+    var depth = 0;
+    var inString = false;
+    for (var i = 0; i < json.length; i++) {
+      final c = json[i];
+      if (inString) {
+        if (c == r'\') {
+          i++;
+        } else if (c == '"') {
+          inString = false;
+        }
+      } else if (c == '"') {
+        inString = true;
+      } else if (c == '[' || c == '{') {
+        if (++depth > _maxDepth) {
+          throw const FormatException(
+              'Invalid JSON: nested more than $_maxDepth levels');
+        }
+      } else if (c == ']' || c == '}') {
+        depth--;
+      }
+    }
+  }
+
   /// EN Parses a document, one strategy object, or an array. [lookup] resolves
   /// `extends` outside the document (registry, built-ins, presets).
   static ({Map<String, ScalingConfig> configs, String? defaultId}) parse(
       Object input, ScalingConfig? Function(String id) lookup) {
     Object? root = input;
     if (input is String) {
+      _checkDepth(input);
       try {
         root = jsonDecode(input);
       } on FormatException catch (e) {
