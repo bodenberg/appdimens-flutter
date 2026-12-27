@@ -14,7 +14,7 @@
 |---|---|---|
 | `BASE_WIDTH_DP` | `300.0` | Design reference (sw) |
 | `BASE_HEIGHT_DP` | `533.0` | Design reference (h) |
-| `BASE_DIAGONAL_DP` | `611.6305` | √(300²+533²) |
+| `BASE_DIAGONAL_DP` | `611.6305` | family constant, ≈ √(300²+533²) |
 | `BASE_PERIMETER_DP` | `833.0` | 300+533 |
 | `REFERENCE_ASPECT_RATIO` | `1.78` | 16:9 |
 | `INV_REFERENCE_ASPECT_RATIO` | `0.5617978` | 1/1.78 |
