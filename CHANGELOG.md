@@ -33,7 +33,7 @@ every other name keeps its value.
 - `appdimens_percent`: the `a`, `i` and `ia` forms of `phdpLw`, `phdpPw`, `pwdpLh` and `pwdpPh` (12 names), as in the other satellites.
 - Every strategy satellite: text in pixels for all axes, `…hspPx`, `…wspPx`, `…semPx`, `…hemPx` and `…wemPx` (only `…sspPx` existed).
 - `appdimens_units`: `toSpFromCm`, `toSpFromInch`, and an optional `xdpi:` on `toSpFromMm`, `radiusFromDiameter` and `radiusFromCircumference`.
-- CI runs the 15 347 cases of the AppDimens conformance kit (`scripts/conformance_adapter.py`); all pass.
+- CI runs the 15 360 cases of the AppDimens conformance kit (`scripts/conformance_adapter.py`); all pass.
 - **`appdimens_custom`: custom scaling strategies**, a port of Android `appdimens-dynamic-custom`.
   - **Config format:** the same JSON as every AppDimens platform. It covers reference frame, axis, curves (linear, power, logarithmic, interpolated, constant, breakpoints, free-form text expression, function), a per-value text formula, factor/value bounds, aspect ratio, font-scale policy, and rules per device class / screen range / orientation / multi-window.
   - **Composition:** `extend` from built-ins and presets.
