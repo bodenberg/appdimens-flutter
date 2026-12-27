@@ -80,7 +80,7 @@ An omitted `when` matches every screen.
 
 ## Validation
 
-Loading is strict and atomic: the whole document is parsed and validated before anything is registered, so on any error **nothing** is registered and the default does not change. Format errors throw a `FormatException` with the JSON path; bound checks and a missing `default` throw an `ArgumentError`. Catch both (for example `catch (e)`), since `ArgumentError` is an `Error`, not an `Exception`. Examples:
+A document can nest up to 64 levels. Loading is strict and atomic: the whole document is parsed and validated before anything is registered, so on any error **nothing** is registered and the default does not change. Format errors throw a `FormatException` with the JSON path; bound checks and a missing `default` throw an `ArgumentError`. Catch both (for example `catch (e)`), since `ArgumentError` is an `Error`, not an `Exception`. Examples:
 
 | Input | Error |
 |---|---|

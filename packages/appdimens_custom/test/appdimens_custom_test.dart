@@ -63,6 +63,37 @@ void main() {
           closeTo(m.perimeterScale, 1e-6));
     });
 
+    test('a formula too deep or too long is a FormatException', () {
+      const deep = 200000;
+      for (final bad in [
+        '${'(' * deep}base${')' * deep}',
+        '${'-' * deep}base',
+        'base${'^2' * deep}',
+        'base${'+1' * deep}',
+        '${'1?' * deep}base${':1' * deep}',
+        '${'abs(' * deep}base${')' * deep}',
+      ]) {
+        expect(() => ScalingFormula(bad), throwsFormatException);
+      }
+      expect(
+          ScalingFormula('${'(' * 60}base${')' * 60}').isProportional, isTrue);
+      expect(ScalingFormula('base${'+1' * 300}').isProportional, isFalse);
+    });
+
+    test('JSON nested more than 64 levels is a FormatException', () {
+      String doc(String note) =>
+          '{"version": 1, "strategies": [{"id": "nest", "note": $note}]}';
+      String nested(int n) => doc('${'[' * n}${']' * n}');
+      for (final n in [62, 1000, 200000]) {
+        expect(
+            () => ScalingStrategies.loadJson(nested(n)), throwsFormatException);
+      }
+      expect(ScalingStrategies.loadJson(nested(61)), contains('nest'));
+      // Brackets inside a string, after an escaped quote too, are only text.
+      final text = r'\"' + '[' * 1000;
+      expect(ScalingStrategies.loadJson(doc('"$text"')), contains('nest'));
+    });
+
     test('wrong JSON types are a FormatException, never a TypeError', () {
       for (final bad in [
         '{"id":"s","rules":{}}',
@@ -77,7 +108,8 @@ void main() {
         expect(() => ScalingStrategies.loadJson(bad), throwsFormatException,
             reason: bad);
       }
-      expect(ScalingStrategies.loadJson('{"id":"s","rules":null}'), hasLength(1));
+      expect(
+          ScalingStrategies.loadJson('{"id":"s","rules":null}'), hasLength(1));
     });
 
     test('rules apply in order and later wins; clamps and font scale', () {
@@ -173,8 +205,8 @@ void main() {
               '{"strategies":[{"id":"x","rules":[{"when":{"width":600},'
               '"set":{"multiplier":2}}]}]}',
               (_) => null),
-          throwsA(isA<FormatException>().having((e) => e.message, 'message',
-              contains('must be an object'))));
+          throwsA(isA<FormatException>().having(
+              (e) => e.message, 'message', contains('must be an object'))));
     });
 
     test('ignoreMultiWindow skips formulas in multi-window', () {
@@ -212,32 +244,34 @@ void main() {
           fails('clamp must be an object'));
       expect(
           () => ScalingStrategy.define('neg', register: false, maxValue: -1),
-          throwsA(isA<ArgumentError>().having((e) => e.message, 'message',
-              contains('maxValue must be >= 0'))));
+          throwsA(isA<ArgumentError>().having(
+              (e) => e.message, 'message', contains('maxValue must be >= 0'))));
       expect(
           () => ScalingStrategies.loadJson(
               '{"default":"missing","strategies":[{"id":"atomic","multiplier":2}]}'),
-          throwsA(isA<ArgumentError>().having(
-              (e) => e.message, 'message', contains('missing'))));
+          throwsA(isA<ArgumentError>()
+              .having((e) => e.message, 'message', contains('missing'))));
       expect(ScalingStrategies.get('atomic'), isNull);
       // withAxis is cached per source instance, not per id.
       final a = ScalingStrategy.define('same', register: false, multiplier: 1);
       final b = ScalingStrategy.define('same', register: false, multiplier: 2);
       expect(a.withAxis(ScalingAxis.height).config.multiplier, 1);
       expect(b.withAxis(ScalingAxis.height).config.multiplier, 2);
-      expect(b.withAxis(ScalingAxis.height),
-          same(b.withAxis(ScalingAxis.height)));
+      expect(
+          b.withAxis(ScalingAxis.height), same(b.withAxis(ScalingAxis.height)));
       // A sensitivity-only rule patch survives export + import.
       final s = ScalingStrategies.loadJson(
           '{"strategies":[{"id":"sens","aspectRatio":true,"rules":[{"when":'
           '{"device":"tablet"},"set":{"sensitivity":0.01}}]}]}')['sens']!;
-      final again = ScalingStrategies.loadJson(
-          jsonEncode({'strategies': [s.toJson()]}))['sens']!;
-      expect(again.resolveScreen(_tablet).factor,
-          s.resolveScreen(_tablet).factor);
-      expect(s.resolveScreen(_tablet).factor,
-          isNot(ScalingStrategy.define('noSens', register: false,
-                  aspectRatio: true)
+      final again = ScalingStrategies.loadJson(jsonEncode({
+        'strategies': [s.toJson()]
+      }))['sens']!;
+      expect(
+          again.resolveScreen(_tablet).factor, s.resolveScreen(_tablet).factor);
+      expect(
+          s.resolveScreen(_tablet).factor,
+          isNot(ScalingStrategy.define('noSens',
+                  register: false, aspectRatio: true)
               .resolveScreen(_tablet)
               .factor));
     });
@@ -492,8 +526,8 @@ void main() {
       expect(named.resolveScreen(_phone).scale(16), 20);
       expect(
           () => customScaleStrategy((_) => double.nan).resolveScreen(_phone),
-          throwsA(isA<StateError>().having(
-              (e) => e.message, 'message', contains('non-finite'))));
+          throwsA(isA<StateError>()
+              .having((e) => e.message, 'message', contains('non-finite'))));
     });
 
     test('code scope matches the text language', () {
@@ -505,11 +539,14 @@ void main() {
         (scalingFormulaOf((s) => s.base * s.ratio), 'base * ratio'),
         (
           scalingFormulaOf((s) =>
-              s.base * (s.tablet ? 0.9 : 1) * s.clamp(s.width / 360, 0.85, 1.6)),
+              s.base *
+              (s.tablet ? 0.9 : 1) *
+              s.clamp(s.width / 360, 0.85, 1.6)),
           'base * (tablet ? 0.9 : 1) * clamp(width / 360, 0.85, 1.6)'
         ),
         (
-          scalingFormulaOf((s) => s.round(s.base * s.lerp(1, s.aspectRatio, 0.1))),
+          scalingFormulaOf(
+              (s) => s.round(s.base * s.lerp(1, s.aspectRatio, 0.1))),
           'round(base * lerp(1, aspectRatio, 0.1))'
         ),
         (

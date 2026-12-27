@@ -64,10 +64,12 @@ class AutoResizeSquare extends StatelessWidget {
 }
 
 /// EN: Text whose font size is the largest sp value within
-/// `[minSp, maxSp]` whose measured layout still fits its constraints.
+/// `[minSp, maxSp]` whose measured layout still fits its constraints. The
+/// bounds follow the system font size, so the text can be drawn above [maxSp].
 ///
 /// PT: Texto cujo tamanho da fonte é o maior valor sp dentro de
-/// `[minSp, maxSp]` cujo layout medido ainda cabe nas restrições.
+/// `[minSp, maxSp]` cujo layout medido ainda cabe nas restrições. Os limites
+/// seguem o tamanho de fonte do sistema.
 class AutoResizeText extends StatelessWidget {
   final String text;
   final num minSp;
@@ -91,44 +93,40 @@ class AutoResizeText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, constraints) {
-      final scope = context.appDimensScopeSnapshot();
-      final density = scope.metrics.density;
-      final fontScale =
-          scope.metrics.fontScale > 0 ? scope.metrics.fontScale : 1.0;
+      // EN: sp bounds grow with the system font size, like FixedSp. The text is
+      // measured with the style, scaler and direction it is drawn with.
+      // PT: Os limites em sp crescem com o tamanho de fonte do sistema, como
+      // FixedSp. O texto é medido com o estilo e a escala com que é desenhado.
+      final base = style == null || style!.inherit
+          ? DefaultTextStyle.of(context).style.merge(style)
+          : style!;
       final steps = ResizeMath.buildResizeStepsPx(
-        minSp.toDouble() * density,
-        maxSp.toDouble() * density,
-        stepSp.toDouble().clamp(0.1, double.infinity) * density,
+        minSp.toDouble(),
+        maxSp.toDouble(),
+        stepSp.toDouble().clamp(0.1, double.infinity),
       );
       final measurer = TextPainter(
-        textDirection: TextDirection.ltr,
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
         maxLines: maxLines,
       );
-      double chosenPx =
-          steps.isEmpty ? minSp.toDouble() * density : steps.first;
+      var chosen = steps.isEmpty ? minSp.toDouble() : steps.first;
       for (final candidate in steps) {
-        final sp = candidate / density;
-        measurer.text = TextSpan(
-          text: text,
-          style: (style ?? const TextStyle()).copyWith(fontSize: sp),
-        );
+        measurer.text =
+            TextSpan(text: text, style: base.copyWith(fontSize: candidate));
         measurer.layout(maxWidth: constraints.maxWidth);
-        final fitsHeight = maxLines == null || !measurer.didExceedMaxLines;
-        if (measurer.width <= constraints.maxWidth + 0.5 &&
+        final fits = measurer.width <= constraints.maxWidth + 0.5 &&
             measurer.height <= constraints.maxHeight + 0.5 &&
-            fitsHeight) {
-          chosenPx = candidate;
-        } else {
-          break;
-        }
+            !measurer.didExceedMaxLines;
+        if (!fits) break;
+        chosen = candidate;
       }
-      // Convert px back to an sp value that survives framework font scaling.
-      final spValue = chosenPx / density / fontScale;
+      measurer.dispose();
       return Text(
         text,
         textAlign: textAlign,
         maxLines: maxLines,
-        style: (style ?? const TextStyle()).copyWith(fontSize: spValue),
+        style: base.copyWith(fontSize: chosen),
       );
     });
   }

@@ -45,6 +45,8 @@ Headlines, price tags, badges, responsive squares/avatars inside flexible contai
 
 ## Recommended usage strategy
 
+`minSp` and `maxSp` follow the system font size: with a 150% font, `maxSp: 28` can be drawn at 42 if it fits.
+
 Use `AutoResizeText` for any text with strict space limits; use engine-level helpers for custom widgets.
 
 ---

@@ -15,9 +15,13 @@ every other name keeps its value.
 | `appdimens_percent` with aspect ratio: `psdpa`, `phdpa`, `pwdpa`, `psspa`, their inverter and `ia` forms, `DimenPercent.scaled(x).withAspectRatio()` | multiplied by `1 + k·ln(AR/1.78)`: `16.psdpa` = 21.93 on 411 × 891, 42.65 on 1280 × 800 | additive law, equal to `sdpa`: 22.85 and 40.39 | `16.psdp * AppDimensScope.metricsOrDefault.defaultAspectRatioMultiplier` |
 | `DimenPhysicalUnits.toSpFromMm` | pixels ÷ font scale, so too large by the pixel density: 10 mm = 173.2 at density 2.75 | dp ÷ font scale: 63.0 | remove any `/ devicePixelRatio` you added around it |
 | `DimenPhysicalUnits.radiusFromCircumference` | half the radius: 100 dp = 7.96 | `dp / 2π`: 15.92 | remove any `* 2` you added around it |
+| `AutoResizeText` with a system font size other than 100% | `minSp` and `maxSp` ignored the setting: `maxSp: 28` was drawn at 28 with a 150% font | the bounds follow it, as `sp` does on Android: 42 if it fits the box | wrap it in `MediaQuery.withNoTextScaling` (this ignores an accessibility setting) |
 | `ScalingStrategies.loadJson` with `rules` that is not an array | accepted, the rules were ignored | `FormatException` | write `rules` as an array |
 
 ### Fixed
+- `AutoResizeText` measures with the style it inherits and the text direction, so letter spacing or a wider font from `DefaultTextStyle` no longer overflows the box.
+- Strategies JSON nested more than 64 levels is a `FormatException`, as in the other AppDimens libraries.
+- A custom formula nested more than 64 levels or with more than 300 operators is a `FormatException`, as on iOS. Extreme ones used to be a `StackOverflowError`.
 - `ScalingStrategies.loadJson` reports a wrong type in `version`, `default`, `extends`, a rule `name`, a `device` entry or a breakpoint as a `FormatException` with its path. It used to be a `TypeError`, which `on FormatException` does not catch.
 - The publish workflow includes `appdimens_custom`, which `appdimens_bom` depends on.
 
