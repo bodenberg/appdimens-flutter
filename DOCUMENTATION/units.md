@@ -52,4 +52,4 @@ Any feature where on-screen size must approximate physical size.
 Calibrate `xdpi` on the devices that matter; treat results as approximations elsewhere.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

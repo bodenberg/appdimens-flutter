@@ -45,4 +45,4 @@ Apps that run unchanged from phones to tablets and desktop windows and want rest
 The family's second recommendation after Scaled; adopt it when you notice tablet layouts feeling inflated.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

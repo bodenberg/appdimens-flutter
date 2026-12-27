@@ -50,4 +50,4 @@ Headlines, price tags, badges, responsive squares/avatars inside flexible contai
 Use `AutoResizeText` for any text with strict space limits; use engine-level helpers for custom widgets.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

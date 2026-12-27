@@ -17,7 +17,7 @@ Or manually in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_power: ^3.2.0
+  appdimens_power: ^3.3.0
 ```
 
 > 📦 Package page: [pub.dev/packages/appdimens_power](https://pub.dev/packages/appdimens_power)

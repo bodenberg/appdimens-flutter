@@ -24,4 +24,4 @@ export 'package:appdimens_resize/appdimens_resize.dart';
 export 'package:appdimens_units/appdimens_units.dart';
 export 'package:appdimens_custom/appdimens_custom.dart';
 
-const String appDimensBomVersion = '3.2.0';
+const String appDimensBomVersion = '3.3.0';

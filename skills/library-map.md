@@ -6,7 +6,7 @@ Read this file when you need package locations, resolution-mode symmetry, or cor
 
 ---
 
-## Pub workspace packages (3.2.0)
+## Pub workspace packages (3.3.0)
 
 | Strategy | Package | Source roots |
 |---|---|---|

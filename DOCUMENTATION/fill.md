@@ -41,4 +41,4 @@ Backgrounds, hero images, splash art, decorative surfaces.
 Pair with clipping (`ClipRect`) when overflow must be hidden.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

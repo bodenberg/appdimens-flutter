@@ -16,7 +16,7 @@ Or manually in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_bom: ^3.2.0
+  appdimens_bom: ^3.3.0
 ```
 
 > 📦 Package page: [pub.dev/packages/appdimens_bom](https://pub.dev/packages/appdimens_bom)
@@ -34,6 +34,6 @@ final t   = 16.fsdp;     // fluid
 ```
 
 Included modules: appdimens_flutter · percent · power · fluid · auto · diagonal ·
-fill · fit · interpolated · logarithmic · perimeter · density · resize · units.
+fill · fit · interpolated · logarithmic · perimeter · density · resize · units · custom.
 
 Family docs: [DOCUMENTATION](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/README.md).

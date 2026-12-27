@@ -44,4 +44,4 @@ Fine-tuning passes: teams that already use Scaled but want gentler growth on tab
 Great migration step: swap `sdp` → `isdp` app-wide to halve the scaling effect.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

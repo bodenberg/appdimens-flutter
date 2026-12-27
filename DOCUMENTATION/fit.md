@@ -41,4 +41,4 @@ Logos, badges, illustrations and dialogs that must remain fully visible.
 Use Fit for anything that must never clip; combine with AutoResizeText for text.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

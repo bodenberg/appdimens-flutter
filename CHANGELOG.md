@@ -4,7 +4,7 @@ All notable changes to the AppDimens Flutter package are documented here.
 Format based on Keep a Changelog; versioning aligned with the AppDimens
 Dynamic family.
 
-## Latest — in production (`main`)
+## [3.3.0] — not published yet
 
 ### Fixed — results change
 These calls gave a different number from the other AppDimens libraries. The layout of an app that uses them changes on update;

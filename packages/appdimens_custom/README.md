@@ -8,15 +8,13 @@
 
 ## Installation
 
-> New package: it is not on pub.dev yet and comes with the next release.
-
 ```bash
 flutter pub add appdimens_custom
 ```
 
 ```yaml
 dependencies:
-  appdimens_custom: ^3.2.0
+  appdimens_custom: ^3.3.0
 ```
 
 > Prefer one dependency for everything? [`appdimens_bom`](https://pub.dev/packages/appdimens_bom) re-exports this package too.

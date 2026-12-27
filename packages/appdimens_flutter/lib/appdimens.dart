@@ -16,7 +16,7 @@ export 'src/scaled/dimen_sdp_facade.dart';
 export 'src/scaled/dimen_ssp_extensions.dart';
 export 'src/scaled/dimen_scaled_builder.dart';
 
-const String appDimensVersion = '3.2.0';
+const String appDimensVersion = '3.3.0';
 const String appDimensDescription =
     'AppDimens — responsive dimensioning with 12+ scaling strategies, '
     'snapshot cache and fast-lane resolution for Flutter.';

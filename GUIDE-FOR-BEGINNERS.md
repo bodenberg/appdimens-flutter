@@ -92,8 +92,8 @@ Or manually in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_flutter: ^3.2.0
-  appdimens_auto: ^3.2.0
+  appdimens_flutter: ^3.3.0
+  appdimens_auto: ^3.3.0
 ```
 
 …or take [`appdimens_bom`](https://pub.dev/packages/appdimens_bom) to get everything (`flutter pub add appdimens_bom`).

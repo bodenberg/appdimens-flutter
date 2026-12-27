@@ -4,11 +4,11 @@
 
 ```yaml
 dependencies:
-  appdimens_flutter: ^3.2.0
-  appdimens_custom: ^3.2.0     # or appdimens_bom, which re-exports it
+  appdimens_flutter: ^3.3.0
+  appdimens_custom: ^3.3.0     # or appdimens_bom, which re-exports it
 ```
 
-`appdimens_custom` is new and not on pub.dev yet; until it is, point the dependency at `packages/appdimens_custom` of this repository (a `path:` or `git:` dependency). Once it is published, `flutter pub add appdimens_custom` does the same.
+`flutter pub add appdimens_custom` does the same.
 
 ```dart
 import 'package:appdimens_custom/appdimens_custom.dart';   // strategies, extensions, widgets

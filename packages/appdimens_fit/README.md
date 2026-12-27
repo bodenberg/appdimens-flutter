@@ -17,7 +17,7 @@ Or manually in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_fit: ^3.2.0
+  appdimens_fit: ^3.3.0
 ```
 
 > 📦 Package page: [pub.dev/packages/appdimens_fit](https://pub.dev/packages/appdimens_fit)

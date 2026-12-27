@@ -51,4 +51,4 @@ Proportional dividers, split panes, grids, hero areas sized relative to the wind
 Prefer `spaceW/spaceH` for fractions of the window and `psdp` when you want the Scaled curve under the percent namespace (parity with the Kotlin module).
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

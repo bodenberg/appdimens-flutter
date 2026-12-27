@@ -1,6 +1,6 @@
 name: appdimens_bom
 description: AppDimens BOM meta-package — one dependency that pins every AppDimens Flutter strategy module at a coherent version.
-version: 3.2.0
+version: 3.3.0
 homepage: https://github.com/bodenberg/appdimens
 repository: https://github.com/bodenberg/appdimens-flutter
 environment:
@@ -8,21 +8,21 @@ environment:
   flutter: ">=3.27.0"
 resolution: workspace
 dependencies:
-  appdimens_flutter: ^3.2.0
-  appdimens_auto: ^3.2.0
-  appdimens_density: ^3.2.0
-  appdimens_diagonal: ^3.2.0
-  appdimens_fill: ^3.2.0
-  appdimens_fit: ^3.2.0
-  appdimens_fluid: ^3.2.0
-  appdimens_interpolated: ^3.2.0
-  appdimens_logarithmic: ^3.2.0
-  appdimens_percent: ^3.2.0
-  appdimens_perimeter: ^3.2.0
-  appdimens_power: ^3.2.0
-  appdimens_resize: ^3.2.0
-  appdimens_units: ^3.2.0
-  appdimens_custom: ^3.2.0
+  appdimens_flutter: ^3.3.0
+  appdimens_auto: ^3.3.0
+  appdimens_density: ^3.3.0
+  appdimens_diagonal: ^3.3.0
+  appdimens_fill: ^3.3.0
+  appdimens_fit: ^3.3.0
+  appdimens_fluid: ^3.3.0
+  appdimens_interpolated: ^3.3.0
+  appdimens_logarithmic: ^3.3.0
+  appdimens_percent: ^3.3.0
+  appdimens_perimeter: ^3.3.0
+  appdimens_power: ^3.3.0
+  appdimens_resize: ^3.3.0
+  appdimens_units: ^3.3.0
+  appdimens_custom: ^3.3.0
 
 dev_dependencies:
   flutter_test:

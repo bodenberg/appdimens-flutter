@@ -1,18 +1,15 @@
 # Publishing Guide — AppDimens Flutter
 
 Step-by-step to publish the family to **pub.dev**. All packages are already
-prepared: versioned intra-workspace constraints (`^3.2.0`), per-package
+prepared: versioned intra-workspace constraints (`^3.3.0`), per-package
 README/CHANGELOG/LICENSE, and `publish_to: none` on the apps (never
 published).
 
-## Status (2026-12-24)
+## Status (2026-12-27)
 
-- **Live on pub.dev at 3.2.0:** the 15 packages other than `appdimens_custom`, from the code of 2026-08.
-- **Never published:** `appdimens_custom`.
-- **In `main` and not on pub.dev:** everything under "Latest" in [CHANGELOG.md](CHANGELOG.md). It changes the 11 strategy
-  satellites, `appdimens_units`, `appdimens_custom` and `appdimens_bom` (which now depends on `appdimens_custom`). pub.dev does
-  not accept a second 3.2.0, so the next release needs a new version in every `pubspec.yaml`. 3.3.0 fits: it adds names and
-  changes results. The BOM's constraints must move to that version too, or it can resolve to the old packages.
+- **On pub.dev:** the 15 packages other than `appdimens_custom`, at 3.2.0.
+- **Prepared, not published:** 3.3.0 of all 16 packages. The BOM requires `^3.3.0` of each one, so it cannot resolve to the old
+  packages.
 
 > The principal artifact is named `appdimens_flutter`: pub.dev rejected the
 > bare name `appdimens` as too similar to the existing `app_dimen` package.
@@ -65,7 +62,7 @@ cd ../appdimens_bom          && flutter pub publish        # 16. last
 ```
 
 All inter-package dependencies are declared as **hosted constraints**
-(`appdimens_flutter: ^3.2.0`). Inside the workspace, pub resolves them automatically
+(`appdimens_flutter: ^3.3.0`). Inside the workspace, pub resolves them automatically
 to the local members; on publish, the hosted source is used directly — the
 pattern recommended by the official workspace docs (no `path` dependencies in
 publishable packages).
@@ -79,7 +76,7 @@ publishable packages).
 
 ## 4. Version policy
 
-- Keep one version across the family per release (currently `3.2.0`),
+- Keep one version across the family per release (currently `3.3.0`),
   aligned with AppDimens Dynamic/KMP.
 - Bump → update `CHANGELOG.md` (root) → regenerate package assets
   (`python3 scripts/generate_package_docs.py`) → tag `v3.x.y`.
@@ -90,4 +87,4 @@ publishable packages).
 - [ ] `flutter test packages apps` green
 - [ ] `--dry-run` clean on all 16 packages
 - [ ] Root CHANGELOG updated
-- [ ] Tag pushed after publishing
+- [ ] Changelog of 3.3.0 dated, tag pushed (the tag starts `publish.yml`)

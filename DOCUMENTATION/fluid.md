@@ -45,4 +45,4 @@ Typography scales, paddings and component sizes with strict min/max requirements
 The default range (±20% over [320, 768]) fits most typography; combine with `a` if the clamp should follow the aspect ratio too.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

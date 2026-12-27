@@ -48,4 +48,4 @@ Default for padding, margins, icons, buttons, cards — anything without a speci
 Use plain `sdp` when one curve is enough; add `a` when your layouts must stay balanced on extreme aspect ratios (foldables, tall phones, desktop windows).
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

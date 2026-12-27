@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="#-quick-start" title="Version">
-    <img src="https://img.shields.io/badge/version-3.2.0-blue.svg" alt="Version 3.2.0">
+    <img src="https://img.shields.io/badge/version-3.3.0-blue.svg" alt="Version 3.3.0">
   </a>
   &nbsp;
   <a href="LICENSE" title="Apache License 2.0">
@@ -50,7 +50,7 @@ Write values like `16.sdp` and the library scales them from the live window snap
 
 ---
 
-## ✨ Highlights (3.2.0)
+## ✨ Highlights (3.3.0)
 
 | | |
 |---|---|
@@ -100,12 +100,12 @@ Equivalent `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_flutter: ^3.2.0            # principal artifact (core + scaled)
+  appdimens_flutter: ^3.3.0            # principal artifact (core + scaled)
   # optional strategies, exactly like the Kotlin satellite modules:
-  appdimens_percent: ^3.2.0
-  appdimens_auto: ^3.2.0
+  appdimens_percent: ^3.3.0
+  appdimens_auto: ^3.3.0
   # …or everything at once:
-  appdimens_bom: ^3.2.0
+  appdimens_bom: ^3.3.0
 ```
 
 ### Packages on pub.dev
