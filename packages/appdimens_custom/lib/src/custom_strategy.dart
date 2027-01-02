@@ -45,13 +45,13 @@ DeviceClass defaultDeviceClass(DimenMetrics metrics, UiModeType uiMode) {
 ScreenSnapshot screenSnapshotOf(DimenMetrics m, [UiModeType? uiMode]) {
   final mode = uiMode ?? AppDimensScope.uiModeTypeOrDefault;
   return ScreenSnapshot(
-    widthDp: m.screenWidthDp.toDouble(),
-    heightDp: m.screenHeightDp.toDouble(),
+    widthDp: m.widthDp,
+    heightDp: m.heightDp,
     smallestWidthDp: m.smallestWidthDp,
     density: m.density,
     fontScale: m.fontScale,
     isLandscape:
-        m.isLandscape || (!m.isPortrait && m.screenWidthDp > m.screenHeightDp),
+        m.isLandscape || (!m.isPortrait && m.widthDp > m.heightDp),
     isMultiWindow: m.isInMultiWindowMode,
     device:
         (ScalingStrategies.deviceClassResolver ?? defaultDeviceClass)(m, mode),

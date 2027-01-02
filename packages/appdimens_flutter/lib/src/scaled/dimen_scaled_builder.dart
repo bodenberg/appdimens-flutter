@@ -194,8 +194,8 @@ class DimenScaled {
     if (q != null) {
       final metric = switch (q.type) {
         DpQualifier.smallWidth => metrics.smallestWidthDp,
-        DpQualifier.width => metrics.screenWidthDp.toDouble(),
-        DpQualifier.height => metrics.screenHeightDp.toDouble(),
+        DpQualifier.width => metrics.widthDp,
+        DpQualifier.height => metrics.heightDp,
       };
       if (metric < q.value) return false;
     }
@@ -414,8 +414,8 @@ class ScaledSp {
     if (q != null) {
       final metric = switch (q.type) {
         DpQualifier.smallWidth => metrics.smallestWidthDp,
-        DpQualifier.width => metrics.screenWidthDp.toDouble(),
-        DpQualifier.height => metrics.screenHeightDp.toDouble(),
+        DpQualifier.width => metrics.widthDp,
+        DpQualifier.height => metrics.heightDp,
       };
       if (metric < q.value) return false;
     }

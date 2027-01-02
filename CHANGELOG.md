@@ -6,6 +6,13 @@ Dynamic family.
 
 ## [3.3.0] — not published yet
 
+### Changed — results change slightly
+- The window keeps its fraction. A window of 411.43 dp was rounded to 411 dp; now every calculation uses 411.43, as the
+  [shared specification](https://github.com/bodenberg/appdimens/blob/main/conformance/SPEC.md#1-inputs) asks. Sizes move by up to 1/600 of the value (0.03 dp in `16.sdp`) and
+  `100.spaceW` fills the window exactly.
+- `ScreenConfiguration` and `DimenMetrics` have new fields `widthDp`, `heightDp` and `smallestWidthDp` (`double`). `screenWidthDp`,
+  `screenHeightDp` and `smallestScreenWidthDp` are still `int`. `ScreenConfiguration.ofWindow(width, height)` builds the snapshot of a live window.
+
 ### Fixed — results change
 These calls gave a different number from the other AppDimens libraries. The layout of an app that uses them changes on update;
 every other name keeps its value.
@@ -33,7 +40,7 @@ every other name keeps its value.
 - `appdimens_percent`: the `a`, `i` and `ia` forms of `phdpLw`, `phdpPw`, `pwdpLh` and `pwdpPh` (12 names), as in the other satellites.
 - Every strategy satellite: text in pixels for all axes, `…hspPx`, `…wspPx`, `…semPx`, `…hemPx` and `…wemPx` (only `…sspPx` existed).
 - `appdimens_units`: `toSpFromCm`, `toSpFromInch`, and an optional `xdpi:` on `toSpFromMm`, `radiusFromDiameter` and `radiusFromCircumference`.
-- CI runs the 15 360 cases of the AppDimens conformance kit (`scripts/conformance_adapter.py`); all pass.
+- CI runs the 15 976 cases of the AppDimens conformance kit (`scripts/conformance_adapter.py`); all pass.
 - **`appdimens_custom`: custom scaling strategies**, a port of Android `appdimens-dynamic-custom`.
   - **Config format:** the same JSON as every AppDimens platform. It covers reference frame, axis, curves (linear, power, logarithmic, interpolated, constant, breakpoints, free-form text expression, function), a per-value text formula, factor/value bounds, aspect ratio, font-scale policy, and rules per device class / screen range / orientation / multi-window.
   - **Composition:** `extend` from built-ins and presets.

@@ -71,11 +71,11 @@ abstract final class DimenPercent {
 
   /// `(percent / 100) × current width`.
   static double spaceW(double percent) => _literal(
-      percent, AppDimensScope.metricsOrDefault.screenWidthDp.toDouble());
+      percent, AppDimensScope.metricsOrDefault.widthDp);
 
   /// `(percent / 100) × current height`.
   static double spaceH(double percent) => _literal(
-      percent, AppDimensScope.metricsOrDefault.screenHeightDp.toDouble());
+      percent, AppDimensScope.metricsOrDefault.heightDp);
 
   /// `(percent / 100) × referenceDp` (custom reference).
   static double space(double percent, double referenceDp) =>
@@ -101,8 +101,8 @@ abstract final class PercentSpaceMath {
     if (ignoreMultiWindows && m.isInMultiWindowMode) return percent;
     final dim = switch (qualifier) {
       DpQualifier.smallWidth => m.smallestWidthDp,
-      DpQualifier.width => m.screenWidthDp.toDouble(),
-      DpQualifier.height => m.screenHeightDp.toDouble(),
+      DpQualifier.width => m.widthDp,
+      DpQualifier.height => m.heightDp,
     };
     return (percent / 100.0) * dim;
   }

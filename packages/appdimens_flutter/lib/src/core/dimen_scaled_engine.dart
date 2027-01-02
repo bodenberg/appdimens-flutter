@@ -82,8 +82,8 @@ abstract final class DimenScaledEngine {
   }
 
   static double _normalizedAr(ScreenConfiguration configuration) {
-    final w = configuration.screenWidthDp.toDouble();
-    final h = configuration.screenHeightDp.toDouble();
+    final w = configuration.widthDp;
+    final h = configuration.heightDp;
     final minD = w < h ? w : h;
     final maxD = w > h ? w : h;
     if (minD <= 0) return 1.0;

@@ -147,8 +147,8 @@ abstract final class StrategyResolution {
   static double axisDp(DimenMetrics m, DpQualifier effectiveQualifier) =>
       switch (effectiveQualifier) {
         DpQualifier.smallWidth => m.smallestWidthDp,
-        DpQualifier.width => m.screenWidthDp.toDouble(),
-        DpQualifier.height => m.screenHeightDp.toDouble(),
+        DpQualifier.width => m.widthDp,
+        DpQualifier.height => m.heightDp,
       };
 }
 
@@ -171,8 +171,8 @@ abstract final class StrategyBranching {
     final m = AppDimensScope.metricsOrDefault;
     final metric = switch (type) {
       DpQualifier.smallWidth => m.smallestWidthDp,
-      DpQualifier.width => m.screenWidthDp.toDouble(),
-      DpQualifier.height => m.screenHeightDp.toDouble(),
+      DpQualifier.width => m.widthDp,
+      DpQualifier.height => m.heightDp,
     };
     return metric >= value.toDouble();
   }
@@ -363,8 +363,8 @@ class StrategyChain {
     if (q != null) {
       final metric = switch (q.type) {
         DpQualifier.smallWidth => metrics.smallestWidthDp,
-        DpQualifier.width => metrics.screenWidthDp.toDouble(),
-        DpQualifier.height => metrics.screenHeightDp.toDouble(),
+        DpQualifier.width => metrics.widthDp,
+        DpQualifier.height => metrics.heightDp,
       };
       if (metric < q.value) return false;
     }

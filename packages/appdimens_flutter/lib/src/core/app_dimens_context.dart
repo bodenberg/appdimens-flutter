@@ -6,7 +6,6 @@
 /// Platform-neutral window handle — every non-widget API takes one of these.
 library;
 
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import '../common/dp_qualifier.dart';
@@ -88,19 +87,13 @@ class ViewAppDimensContext implements AppDimensContext {
     final dpr = view.devicePixelRatio;
     final safeDpr = dpr.isFinite && dpr > 0 ? dpr : 1.0;
     final physical = view.physicalSize;
-    final widthDp = (physical.width / safeDpr).round();
-    final heightDp = (physical.height / safeDpr).round();
     final fontScale = view.platformDispatcher.textScaleFactor; // guarded below
     return ViewAppDimensContext(
-      configuration: ScreenConfiguration(
-        screenWidthDp: math.max(widthDp, 1),
-        screenHeightDp: math.max(heightDp, 1),
-        smallestScreenWidthDp: 0,
+      configuration: ScreenConfiguration.ofWindow(
+        physical.width / safeDpr,
+        physical.height / safeDpr,
         densityDpi: (safeDpr * 160).round(),
         fontScale: fontScale,
-        orientation: heightDp >= widthDp
-            ? ScreenConfiguration.orientationPortrait
-            : ScreenConfiguration.orientationLandscape,
       ),
       density: safeDpr,
       xdpi: safeDpr * 160,
