@@ -12,6 +12,12 @@
 /// PT: Um snapshot de valores da janela atual — o análogo Flutter do
 /// `ScreenConfiguration` em Kotlin. Todos os campos afetam o resultado, de
 /// forma que a igualdade pode ser usada como chave exata de partição de cache.
+///
+/// EN: The `screen*Dp` sizes are whole dp, as Android reports them. A Flutter window has a fraction (411.43 dp): it goes
+/// in `exact*Dp`, and every calculation reads it through [widthDp], [heightDp] and [smallestWidthDp].
+///
+/// PT: Os tamanhos `screen*Dp` são dp inteiros, como no Android. A janela do Flutter tem fração (411.43 dp): ela fica em
+/// `exact*Dp`, e todos os cálculos a leem por [widthDp], [heightDp] e [smallestWidthDp].
 library;
 
 class ScreenConfiguration {
@@ -41,6 +47,11 @@ class ScreenConfiguration {
   /// Raw ui-mode value (see [UiModeType.configValue]).
   final int uiMode;
 
+  /// Window size with its fraction, when the platform gives one.
+  final double? exactWidthDp;
+  final double? exactHeightDp;
+  final double? exactSmallestWidthDp;
+
   const ScreenConfiguration({
     this.screenWidthDp = 300,
     this.screenHeightDp = 533,
@@ -49,7 +60,34 @@ class ScreenConfiguration {
     this.fontScale = 1.0,
     this.orientation = orientationUndefined,
     this.uiMode = 0,
+    this.exactWidthDp,
+    this.exactHeightDp,
+    this.exactSmallestWidthDp,
   });
+
+  /// Snapshot of a live window: keeps the fraction of its size.
+  factory ScreenConfiguration.ofWindow(
+    double widthDp,
+    double heightDp, {
+    int densityDpi = 160,
+    double fontScale = 1.0,
+  }) {
+    final w = _positive(widthDp);
+    final h = _positive(heightDp);
+    return ScreenConfiguration(
+      screenWidthDp: w.round(),
+      screenHeightDp: h.round(),
+      densityDpi: densityDpi,
+      fontScale: fontScale,
+      orientation: h >= w ? orientationPortrait : orientationLandscape,
+      exactWidthDp: w,
+      exactHeightDp: h,
+    );
+  }
+
+  /// At least 1 dp, also before the first layout.
+  static double _positive(double dp) =>
+      dp.isFinite ? dp.clamp(1.0, 1048576.0).toDouble() : 1.0;
 
   /// Baseline reference configuration (300 × 533 @ 160dpi, font scale 1.0).
   static const ScreenConfiguration baseline = ScreenConfiguration();
@@ -57,6 +95,23 @@ class ScreenConfiguration {
   bool get isPortrait => orientation == orientationPortrait;
 
   bool get isLandscape => orientation == orientationLandscape;
+
+  /// Window width in dp, with its fraction.
+  double get widthDp => exactWidthDp ?? screenWidthDp.toDouble();
+
+  /// Window height in dp, with its fraction.
+  double get heightDp => exactHeightDp ?? screenHeightDp.toDouble();
+
+  /// Smallest width in dp, with its fraction. Without one: the shorter side of
+  /// the window, and finally the 300 dp design baseline.
+  double get smallestWidthDp {
+    final known = exactSmallestWidthDp ?? smallestScreenWidthDp.toDouble();
+    if (known > 0) return known;
+    final w = widthDp;
+    final h = heightDp;
+    final side = w < h ? w : h;
+    return side > 0 ? side : 300.0;
+  }
 
   /// Resolves the effective smallest width, falling back to the min dimension
   /// and finally to the 300 dp design baseline.
@@ -77,7 +132,10 @@ class ScreenConfiguration {
         other.densityDpi == densityDpi &&
         other.fontScale == fontScale &&
         other.orientation == orientation &&
-        other.uiMode == uiMode;
+        other.uiMode == uiMode &&
+        other.widthDp == widthDp &&
+        other.heightDp == heightDp &&
+        other.smallestWidthDp == smallestWidthDp;
   }
 
   @override
@@ -89,6 +147,9 @@ class ScreenConfiguration {
         fontScale,
         orientation,
         uiMode,
+        widthDp,
+        heightDp,
+        smallestWidthDp,
       );
 
   @override

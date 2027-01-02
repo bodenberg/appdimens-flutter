@@ -26,28 +26,28 @@ double _axisDpFor(DimenMetrics m, Inverter inverter) {
       return m.smallestWidthDp;
     case Inverter.phToLw:
       return m.isLandscape
-          ? m.screenWidthDp.toDouble()
-          : m.screenHeightDp.toDouble();
+          ? m.widthDp
+          : m.heightDp;
     case Inverter.pwToLh:
       return m.isLandscape
-          ? m.screenHeightDp.toDouble()
-          : m.screenWidthDp.toDouble();
+          ? m.heightDp
+          : m.widthDp;
     case Inverter.lhToPw:
       return m.isPortrait
-          ? m.screenWidthDp.toDouble()
-          : m.screenHeightDp.toDouble();
+          ? m.widthDp
+          : m.heightDp;
     case Inverter.lwToPh:
       return m.isPortrait
-          ? m.screenHeightDp.toDouble()
-          : m.screenWidthDp.toDouble();
+          ? m.heightDp
+          : m.widthDp;
     case Inverter.swToLh:
-      return m.isLandscape ? m.screenHeightDp.toDouble() : m.smallestWidthDp;
+      return m.isLandscape ? m.heightDp : m.smallestWidthDp;
     case Inverter.swToLw:
-      return m.isLandscape ? m.screenWidthDp.toDouble() : m.smallestWidthDp;
+      return m.isLandscape ? m.widthDp : m.smallestWidthDp;
     case Inverter.swToPh:
-      return m.isPortrait ? m.screenHeightDp.toDouble() : m.smallestWidthDp;
+      return m.isPortrait ? m.heightDp : m.smallestWidthDp;
     case Inverter.swToPw:
-      return m.isPortrait ? m.screenWidthDp.toDouble() : m.smallestWidthDp;
+      return m.isPortrait ? m.widthDp : m.smallestWidthDp;
   }
 }
 
@@ -78,7 +78,7 @@ abstract final class ScaledKernel {
   static double hAr(double base, bool mw) {
     final m = _m;
     if (mw && m.isInMultiWindowMode) return base;
-    return base * _arFactorFor(m, m.screenHeightDp.toDouble());
+    return base * _arFactorFor(m, m.heightDp);
   }
 
   static double w(double base, bool mw) {
@@ -90,7 +90,7 @@ abstract final class ScaledKernel {
   static double wAr(double base, bool mw) {
     final m = _m;
     if (mw && m.isInMultiWindowMode) return base;
-    return base * _arFactorFor(m, m.screenWidthDp.toDouble());
+    return base * _arFactorFor(m, m.widthDp);
   }
 
   static double inverted(double base, Inverter inverter,
@@ -698,8 +698,8 @@ extension AppDimensScaledFacilitators on num {
     final m = _m;
     return switch (qualifier) {
       DpQualifier.smallWidth => m.smallestWidthDp,
-      DpQualifier.width => m.screenWidthDp.toDouble(),
-      DpQualifier.height => m.screenHeightDp.toDouble(),
+      DpQualifier.width => m.widthDp,
+      DpQualifier.height => m.heightDp,
     };
   }
 }
