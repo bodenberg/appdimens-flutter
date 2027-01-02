@@ -26,6 +26,11 @@ class DimenMetrics {
   final int screenWidthDp;
   final int screenHeightDp;
   final int smallestScreenWidthDp;
+
+  /// Window size in dp, with its fraction.
+  final double widthDp;
+  final double heightDp;
+
   final int densityDpi;
 
   /// Raw font-scale bits kept for exact snapshot equality (NaN-safe).
@@ -51,16 +56,21 @@ class DimenMetrics {
     this.uiMode = 0,
     this.isInMultiWindowMode = false,
     ScreenConfiguration? configuration,
+    double? exactWidthDp,
+    double? exactHeightDp,
+    double? exactSmallestWidthDp,
   })  : screenWidthDp = screenWidthDp,
         screenHeightDp = screenHeightDp,
         smallestScreenWidthDp = smallestScreenWidthDp,
+        widthDp = exactWidthDp ?? screenWidthDp.toDouble(),
+        heightDp = exactHeightDp ?? screenHeightDp.toDouble(),
         densityDpi = densityDpi,
         _fontScaleRaw = (fontScale.isFinite && fontScale > 0) ? fontScale : 1.0,
         configuration = configuration ?? const ScreenConfiguration(),
         _d = _Derived.compute(
-          w: screenWidthDp,
-          h: screenHeightDp,
-          sw: smallestScreenWidthDp,
+          w: exactWidthDp ?? screenWidthDp.toDouble(),
+          h: exactHeightDp ?? screenHeightDp.toDouble(),
+          sw: exactSmallestWidthDp ?? smallestScreenWidthDp.toDouble(),
           dpi: densityDpi,
           fontScale: fontScale,
         );
@@ -80,6 +90,9 @@ class DimenMetrics {
       uiMode: configuration.uiMode,
       isInMultiWindowMode: isInMultiWindowMode,
       configuration: configuration,
+      exactWidthDp: configuration.exactWidthDp,
+      exactHeightDp: configuration.exactHeightDp,
+      exactSmallestWidthDp: configuration.exactSmallestWidthDp,
     );
   }
 
@@ -243,6 +256,9 @@ class DimenMetrics {
         other.screenWidthDp == screenWidthDp &&
         other.screenHeightDp == screenHeightDp &&
         other.smallestScreenWidthDp == smallestScreenWidthDp &&
+        other.widthDp == widthDp &&
+        other.heightDp == heightDp &&
+        other.smallestWidthDp == smallestWidthDp &&
         other.densityDpi == densityDpi &&
         other._fontScaleRaw == _fontScaleRaw &&
         other.orientation == orientation &&
@@ -255,6 +271,9 @@ class DimenMetrics {
       screenWidthDp,
       screenHeightDp,
       smallestScreenWidthDp,
+      widthDp,
+      heightDp,
+      smallestWidthDp,
       densityDpi,
       _fontScaleRaw,
       orientation,
@@ -330,16 +349,16 @@ class _Derived {
   );
 
   factory _Derived.compute({
-    required int w,
-    required int h,
-    required int sw,
+    required double w,
+    required double h,
+    required double sw,
     required int dpi,
     required double fontScale,
   }) {
-    final minDim = (w < h ? w : h).clamp(0, 1 << 30).toDouble();
-    final maxDim = (w > h ? w : h).clamp(0, 1 << 30).toDouble();
+    final minDim = math.max(w < h ? w : h, 0.0);
+    final maxDim = math.max(w > h ? w : h, 0.0);
     final smallest = sw > 0
-        ? sw.toDouble()
+        ? sw
         : minDim > 0
             ? minDim
             : DesignScaleConstants.baseWidthDp;
@@ -351,16 +370,12 @@ class _Derived {
     if (!norm.isFinite || norm <= 0) norm = 1.0;
     final lnAr = math.log(norm);
 
-    // Per-axis doubles (exact integer values; identical to axisDp reads).
-    final wd = w.toDouble();
-    final hd = h.toDouble();
-
     // Power curve — `(axis/300)^0.75` (Stevens' exponent parity).
     const pwExp = 0.75; // PowerFactors.exponent
     final powerSw =
         math.pow(smallest * DimenCache.invBaseRatio, pwExp).toDouble();
-    final powerW = math.pow(wd * DimenCache.invBaseRatio, pwExp).toDouble();
-    final powerH = math.pow(hd * DimenCache.invBaseRatio, pwExp).toDouble();
+    final powerW = math.pow(w * DimenCache.invBaseRatio, pwExp).toDouble();
+    final powerH = math.pow(h * DimenCache.invBaseRatio, pwExp).toDouble();
 
     // Logarithmic curve — piecewise ±0.4·ln around the 300 dp reference
     // (`LogarithmicCurve.slope` parity).
@@ -413,11 +428,11 @@ class _Derived {
           DesignScaleConstants.baseDiagonalDp,
       (minDim + maxDim) / DesignScaleConstants.basePerimeterDp,
       logFactor(smallest),
-      logFactor(wd),
-      logFactor(hd),
+      logFactor(w),
+      logFactor(h),
       autoFactor(smallest),
-      autoFactor(wd),
-      autoFactor(hd),
+      autoFactor(w),
+      autoFactor(h),
       math.min(fitRatioMin, fitRatioMax),
       math.max(fitRatioMin, fitRatioMax),
       DimenCache.adjustmentScale + DimenCache.sensitivityDefault * lnAr,

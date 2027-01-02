@@ -82,9 +82,10 @@ abstract final class DimenCalculationPlumbing {
   }) {
     if (!ignoreMultiWindows) return false;
     if (knownInMultiWindow != null) return knownInMultiWindow;
-    final swDp = configuration.smallestScreenWidthDp.toDouble();
+    final swDp = configuration.exactSmallestWidthDp ??
+        configuration.smallestScreenWidthDp.toDouble();
     if (swDp <= 0) return false;
-    final cwDp = configuration.screenWidthDp.toDouble();
+    final cwDp = configuration.widthDp;
     return (swDp - cwDp) >= (swDp * 0.1);
   }
 
@@ -93,25 +94,25 @@ abstract final class DimenCalculationPlumbing {
       ScreenConfiguration configuration, DpQualifier actualQualifier) {
     switch (actualQualifier) {
       case DpQualifier.height:
-        return configuration.screenHeightDp.toDouble();
+        return configuration.heightDp;
       case DpQualifier.width:
-        return configuration.screenWidthDp.toDouble();
+        return configuration.widthDp;
       case DpQualifier.smallWidth:
-        return configuration.effectiveSmallestWidthDp.toDouble();
+        return configuration.smallestWidthDp;
     }
   }
 
   /// Smallest window side in dp.
   static double smallestSideDp(ScreenConfiguration configuration) =>
-      configuration.screenWidthDp < configuration.screenHeightDp
-          ? configuration.screenWidthDp.toDouble()
-          : configuration.screenHeightDp.toDouble();
+      configuration.widthDp < configuration.heightDp
+          ? configuration.widthDp
+          : configuration.heightDp;
 
   /// Largest window side in dp.
   static double largestSideDp(ScreenConfiguration configuration) =>
-      configuration.screenWidthDp > configuration.screenHeightDp
-          ? configuration.screenWidthDp.toDouble()
-          : configuration.screenHeightDp.toDouble();
+      configuration.widthDp > configuration.heightDp
+          ? configuration.widthDp
+          : configuration.heightDp;
 
   /// Multiplicative factor for optional aspect-ratio correction:
   /// `1 + sensitivity × ln(ar / 1.78)` (guarded to `1.0` on degenerate input).

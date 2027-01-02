@@ -79,7 +79,7 @@ extension AppDimensFluidDp on num {
   double get fhdp {
     final m = AppDimensScope.metricsOrDefault;
     final b = toDouble();
-    final d = m.screenHeightDp.toDouble();
+    final d = m.heightDp;
     final minV = b * FluidRange.minScale;
     final maxV = b * FluidRange.maxScale;
     if (d <= FluidRange.minWidth) return minV;
@@ -109,7 +109,7 @@ extension AppDimensFluidDp on num {
   double get fwdp {
     final m = AppDimensScope.metricsOrDefault;
     final b = toDouble();
-    final d = m.screenWidthDp.toDouble();
+    final d = m.widthDp;
     final minV = b * FluidRange.minScale;
     final maxV = b * FluidRange.maxScale;
     if (d <= FluidRange.minWidth) return minV;
