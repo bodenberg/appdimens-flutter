@@ -1,5 +1,5 @@
 import 'package:appdimens_flutter/appdimens.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The size of a window is used with its fraction, never cut or rounded
@@ -13,10 +13,8 @@ void main() {
 
     Future<double> width(double physical) async {
       tester.view.physicalSize = Size(physical, 2277);
-      await tester.pumpWidget(MaterialApp(
-        builder: (context, child) => AppDimensScopeBinder(child: child!),
-        home: const SizedBox.shrink(),
-      ));
+      await tester
+          .pumpWidget(const AppDimensScopeBinder(child: SizedBox.shrink()));
       await tester.pump();
       expect(300.sdp, closeTo(physical / 2.625, 1e-4));
       return AppDimensScope.metrics!.widthDp;
