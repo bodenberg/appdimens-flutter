@@ -17,7 +17,7 @@ Or manually in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_auto: ^3.2.0
+  appdimens_auto: ^3.3.0
 ```
 
 > 📦 Package page: [pub.dev/packages/appdimens_auto](https://pub.dev/packages/appdimens_auto)

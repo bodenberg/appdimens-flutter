@@ -41,4 +41,4 @@ Media players, maps overlays, camera UIs — components tied to the physical win
 Prefer Diagonal over Scaled when rotation should not change the element size.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

@@ -1,8 +1,13 @@
 name: publish
 
+# A version tag (`3.3.0` or `v3.3.0`) checks everything and publishes the packages that pub.dev does not have yet, in the
+# order they depend on each other. If it stops halfway, run it again: it continues with what is missing.
+# By hand, or in a pull request that changes this file, it publishes nothing unless "dry_run" is off.
 on:
   push:
-    tags: ["v3.*"]
+    tags: ["3.*", "v3.*"]
+  pull_request:
+    paths: [.github/workflows/publish.yml, "packages/*/pubspec.yaml"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -21,6 +26,16 @@ jobs:
         with:
           channel: stable
           cache: true
+
+      - name: One version everywhere
+        run: |
+          versions="$(sed -n 's/^version: //p' packages/*/pubspec.yaml | sort -u)"
+          echo "Version of the packages: $versions"
+          [ "$(echo "$versions" | wc -l)" = 1 ] || { echo "::error::The packages have different versions"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "${GITHUB_REF_NAME#v}" != "$versions" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $versions"; exit 1
+          fi
+          echo "VERSION=$versions" >> "$GITHUB_ENV"
 
       - name: Resolve workspace dependencies
         run: flutter pub get
@@ -56,19 +71,23 @@ jobs:
           exit $status
 
       - name: Publish core → satellites → BOM
-        if: ${{ inputs.dry_run != true }}
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
         env:
           PUB_CREDENTIALS: ${{ secrets.PUB_CREDENTIALS }}
         run: |
-          set -e
+          [ -n "$PUB_CREDENTIALS" ] || { echo "::error::The secret PUB_CREDENTIALS is not set"; exit 1; }
           CONFIG_HOME="$HOME/.config"
           mkdir -p "$CONFIG_HOME/dart"
-          echo "$PUB_CREDENTIALS" > "$CONFIG_HOME/dart/pub-credentials.json"
+          printf %s "$PUB_CREDENTIALS" > "$CONFIG_HOME/dart/pub-credentials.json"
           for p in appdimens_flutter appdimens_percent appdimens_power \
                    appdimens_fluid appdimens_auto appdimens_logarithmic \
                    appdimens_interpolated appdimens_diagonal \
                    appdimens_perimeter appdimens_density appdimens_fill \
                    appdimens_fit appdimens_resize appdimens_units \
                    appdimens_custom appdimens_bom; do
+            if curl -sf --retry 5 "https://pub.dev/api/packages/$p" | jq -e --arg v "$VERSION" 'any(.versions[]; .version == $v)' > /dev/null; then
+              echo "$p $VERSION is already on pub.dev"
+              continue
+            fi
             ( cd "packages/$p" && dart pub publish --force )
           done

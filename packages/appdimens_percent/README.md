@@ -17,7 +17,7 @@ Or manually in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_percent: ^3.2.0
+  appdimens_percent: ^3.3.0
 ```
 
 > 📦 Package page: [pub.dev/packages/appdimens_percent](https://pub.dev/packages/appdimens_percent)

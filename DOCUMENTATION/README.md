@@ -1,6 +1,6 @@
 # AppDimens Flutter — Documentation Hub
 
-> Version 3.2.0 · Flutter port of the AppDimens Dynamic / KMP family
+> Version 3.3.0 · Flutter port of the AppDimens Dynamic / KMP family
 
 Every strategy guide follows the same skeleton: **what it is → calculation →
 how to use → why use it → when to use it → advantages & trade-offs →

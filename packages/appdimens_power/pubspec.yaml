@@ -1,6 +1,6 @@
 name: appdimens_power
 description: AppDimens power strategy module — part of the modular AppDimens Flutter family (port of appdimens-dynamic / KMP).
-version: 3.2.0
+version: 3.3.0
 homepage: https://github.com/bodenberg/appdimens
 repository: https://github.com/bodenberg/appdimens-flutter
 environment:
@@ -8,7 +8,7 @@ environment:
   flutter: ">=3.27.0"
 resolution: workspace
 dependencies:
-  appdimens_flutter: ^3.2.0
+  appdimens_flutter: ^3.3.0
   flutter:
     sdk: flutter
 dev_dependencies:

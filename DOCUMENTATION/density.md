@@ -41,4 +41,4 @@ Games, camera overlays, AR markers, physical calibration UIs.
 Rare in classic app UI — reach for it when physical size matters more than layout proportions.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

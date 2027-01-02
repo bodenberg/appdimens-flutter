@@ -4,7 +4,7 @@ description: >-
   Flutter. Scaled (sdp/hdp/wdp/ssp) plus 12+ scaling strategies, orientation
   inverters, facilitators, builders, snapshot-partitioned cache and fast-lane
   resolution. Flutter port of the AppDimens Dynamic / AppDimens KMP family.
-version: 3.2.0
+version: 3.3.0
 homepage: https://github.com/bodenberg/appdimens
 repository: https://github.com/bodenberg/appdimens-flutter
 issue_tracker: https://github.com/bodenberg/appdimens-flutter/issues

@@ -41,4 +41,4 @@ Elements that should react to overall window growth but stay rotation-stable, li
 Consider Perimeter as the orientation-agnostic sibling of Scaled.
 
 ---
-*AppDimens Flutter 3.2.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*
+*AppDimens Flutter 3.3.0 — see [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) for the formal derivation.*

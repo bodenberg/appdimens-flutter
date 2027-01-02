@@ -17,7 +17,7 @@ Or manually in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  appdimens_flutter: ^3.2.0
+  appdimens_flutter: ^3.3.0
 ```
 
 > 📦 Package page: [pub.dev/packages/appdimens_flutter](https://pub.dev/packages/appdimens_flutter)

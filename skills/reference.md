@@ -1,6 +1,6 @@
 # AppDimens Flutter — library map (concise)
 
-**Packages (3.2.0):** [DOCUMENTATION/MODULES.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/MODULES.md)
+**Packages (3.3.0):** [DOCUMENTATION/MODULES.md](https://github.com/bodenberg/appdimens-flutter/blob/main/DOCUMENTATION/MODULES.md)
 
 **Doc base (Git ref `main`):** [https://github.com/bodenberg/appdimens-flutter/blob/main/](https://github.com/bodenberg/appdimens-flutter/blob/main/)
 

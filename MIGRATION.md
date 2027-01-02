@@ -47,5 +47,5 @@ facilitators, builders) shared with appdimens-dynamic and appdimens-kmp.
 ## Versioning
 
 - Deprecated line: `2.0.0` (and the `1.1.0` constant inside it).
-- This line: **3.2.0**, aligned with the AppDimens Dynamic 3.x family so the
+- This line: **3.3.0**, aligned with the AppDimens Dynamic 3.x family so the
   whole ecosystem shares one version grammar.

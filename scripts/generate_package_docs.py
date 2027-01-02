@@ -8,7 +8,7 @@ Run after changing package metadata:  python3 scripts/generate_package_docs.py
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "packages")
-VER = "3.2.0"
+VER = "3.3.0"
 LICENSE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "LICENSE")
 
 HEADER = """# {title}
@@ -265,6 +265,10 @@ All notable changes are tracked at the repository root:
 [CHANGELOG.md](https://github.com/bodenberg/appdimens-flutter/blob/main/CHANGELOG.md).
 
 ## [{ver}]
+
+- Version of the whole family; the changes of each package are in the changelog above.
+
+## [3.2.0]
 
 - Initial release of this module as part of the AppDimens Flutter 3.2 family
   (port of AppDimens Dynamic 3.1.9 / KMP 1.0.1).

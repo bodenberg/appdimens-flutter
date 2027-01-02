@@ -4,7 +4,7 @@ All notable changes to the AppDimens Flutter package are documented here.
 Format based on Keep a Changelog; versioning aligned with the AppDimens
 Dynamic family.
 
-## Latest — in production (`main`)
+## [3.3.0] — not published yet
 
 ### Changed — results change slightly
 - The window keeps its fraction. A window of 411.43 dp was rounded to 411 dp; now every calculation uses 411.43, as the

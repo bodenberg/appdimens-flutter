@@ -1,7 +1,7 @@
 name: appdimens_benchlab
 description: AppDimens benchlab application (Flutter port of the KMP/Dynamic benchlab module).
 publish_to: none
-version: 3.2.0
+version: 3.3.0
 environment:
   sdk: ^3.6.0
 resolution: workspace
